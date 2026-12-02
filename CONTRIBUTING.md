@@ -41,6 +41,7 @@ Before submitting a PR make sure the follow has been completed:
 - The linter and formatter has been ran against your changes (see [Linting](#linting))
 - Run all tests and that they all pass (see [Testing](#testing))
 - All TS type checks pass (see [Typescript](#typescirpt))
+- If the golden values changed, the PR says which versioning category the change falls in (see [Versioning and output changes](#versioning-and-output-changes)).
 - No changes to `package-lock.json` are included.
     - Only PRs meant to update the dependencies versions should contain changes to this file. And those updates should be the only changes in the PR.
 
@@ -72,3 +73,34 @@ To run the tests use the following command:
 To run and watch the tests (makes testing new changes easier) use the following command:
 
     npm run test:watch
+
+### Golden values
+
+`src/__tests__/golden.test.ts` pins the output of converting 1 of every unit to every other unit in the same measure, using the built-in definitions. The expected values live in `src/__tests__/golden/conversions.json`, one conversion per line, sorted by measure, from-unit and to-unit.
+
+If your change alters any conversion output, this test fails and lists every changed value. If the change is intentional, regenerate the file and commit it with your PR:
+
+    npm run test:golden:update
+
+The diff of `conversions.json` then shows exactly which outputs changed. Say in the PR which category from [Versioning and output changes](#versioning-and-output-changes) the change falls in.
+
+## Versioning and output changes
+
+Anyone depending on `convert-units` with `^` gets patch and minor releases automatically. Only a major release is opt-in. So for every change, the question is: should users get this automatically?
+
+### Before 3.0.0 stable
+
+Value-correcting changes, including anchor exactness fixes, can land freely. 3.0.0 is already a breaking upgrade from 2.x, and its release notes and migration guide list every changed value.
+
+### After 3.0.0
+
+- **Major**: any change to an existing output that is not visibly wrong. This includes:
+  - precision or anchor-exactness changes (the old and new values agree to 6 significant figures)
+  - renaming or removing a unit key or display name
+
+  These changes collect on a `next` branch and ship together in the next major.
+- **Patch**: fixing a visibly wrong answer (the old and new values differ within 6 significant figures). These are listed under "Values changed" in the release notes.
+- **Minor**: new units, measures or aliases. A rename ships as a new alias in a minor release; the old name is removed in the next major.
+- **Patch**: docs, dependency updates and refactors with no output change.
+
+Every PR that changes the golden values must say which of these categories it falls in.

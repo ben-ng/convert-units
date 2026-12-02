@@ -55,7 +55,8 @@
     "lint": "eslint src",
     "publint": "publint",
     "format": "prettier --write src",
-    "compile": "tsc -p ./tsconfig.json && tsc -p ./tsconfig.cjs.json && tsc -p ./tsconfig.umd.json"
+    "compile": "tsc -p ./tsconfig.json && tsc -p ./tsconfig.cjs.json && tsc -p ./tsconfig.umd.json",
+    "test:golden:update": "jest --testRegex \"golden\\\\.generate\\\\.ts$\" --coverage=false"
   },
   "files": [
     "lib/esm/**/!(*.tsbuildinfo)",
