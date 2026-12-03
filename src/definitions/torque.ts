@@ -7,38 +7,38 @@ export type TorqueImperialUnits = 'lbf-ft' | 'lbf-in' | 'ozf-in';
 
 const metric: Record<TorqueMetricUnits, Unit> = {
   Nm: {
-    description: 'Newton-meter',
+    description: 'newton-meters',
     to_anchor: 1,
   },
   cNm: {
-    description: 'Centinewton-meter',
+    description: 'centinewton-meters',
     to_anchor: 1e-2,
   },
   dNm: {
-    description: 'Decinewton-meter',
+    description: 'decinewton-meters',
     to_anchor: 1e-1,
   },
   kgm: {
-    description: 'Kilogram-meter',
+    description: 'kilogram-meters',
     to_anchor: 9.80665,
   },
   'kg-cm': {
-    description: 'Kilogram-centimeter',
+    description: 'kilogram-centimeters',
     to_anchor: 9.80665e-2,
   },
 };
 
 const imperial: Record<TorqueImperialUnits, Unit> = {
   'lbf-ft': {
-    description: 'Pound-foot',
+    description: 'pound-feet',
     to_anchor: 1,
   },
   'lbf-in': {
-    description: 'Pound-inch',
+    description: 'pound-inches',
     to_anchor: 8.333333333333333e-2, // 1 / 12,
   },
   'ozf-in': {
-    description: 'Ounce-inch',
+    description: 'ounce-inches',
     to_anchor: 1 / 192,
   },
 };

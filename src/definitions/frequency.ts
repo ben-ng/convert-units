@@ -34,21 +34,21 @@ const SI: Record<FrequencySIUnits, Unit> = {
     to_anchor: 1e12,
   },
   rpm: {
-    description: 'revolution per minute',
+    description: 'revolutions per minute',
     to_anchor: {
       numerator: 1,
       denominator: 60,
     },
   },
   'deg/s': {
-    description: 'degree per second',
+    description: 'degrees per second',
     to_anchor: {
       numerator: 1,
       denominator: 360,
     },
   },
   'rad/s': {
-    description: 'radian per second',
+    description: 'radians per second',
     to_anchor: {
       numerator: 1,
       denominator: 6.283185307179586, // Math.PI * 2

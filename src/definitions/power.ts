@@ -7,42 +7,42 @@ export type PowerImperialUnits = 'Btu/s' | 'ft-lb/s' | 'hp';
 
 const metric: Record<PowerMetricUnits, Unit> = {
   W: {
-    description: 'Watt',
+    description: 'watts',
     to_anchor: 1,
   },
   mW: {
-    description: 'Milliwatt',
+    description: 'milliwatts',
     to_anchor: 1e-3,
   },
   kW: {
-    description: 'Kilowatt',
+    description: 'kilowatts',
     to_anchor: 1e3,
   },
   MW: {
-    description: 'Megawatt',
+    description: 'megawatts',
     to_anchor: 1e6,
   },
   GW: {
-    description: 'Gigawatt',
+    description: 'gigawatts',
     to_anchor: 1e9,
   },
   PS: {
-    description: 'Horsepower (metric)',
+    description: 'horsepower (metric)',
     to_anchor: 735.49875,
   },
 };
 
 const imperial: Record<PowerImperialUnits, Unit> = {
   'Btu/s': {
-    description: 'British thermal unit per second',
+    description: 'British thermal units per second',
     to_anchor: 778.16937,
   },
   'ft-lb/s': {
-    description: 'Foot-pound per second',
+    description: 'foot-pounds per second',
     to_anchor: 1,
   },
   hp: {
-    description: 'Horsepower (British)',
+    description: 'horsepower (British)',
     to_anchor: 550,
   },
 };

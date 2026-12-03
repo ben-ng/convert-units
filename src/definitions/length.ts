@@ -8,72 +8,72 @@ export type LengthImperialUnits =
 
 const metric: Record<LengthMetricUnits, Unit> = {
   nm: {
-    description: 'Nanometer',
+    description: 'nanometers',
     to_anchor: 1e-9,
   },
   μm: {
-    description: 'Micrometer',
+    description: 'micrometers',
     to_anchor: 1e-6,
   },
   mm: {
-    description: 'Millimeter',
+    description: 'millimeters',
     to_anchor: 1e-3,
   },
   cm: {
-    description: 'Centimeter',
+    description: 'centimeters',
     to_anchor: 1e-2,
   },
   dm: {
-    description: 'Decimeter',
+    description: 'decimeters',
     to_anchor: 1e-1,
   },
   m: {
-    description: 'Meter',
+    description: 'meters',
     to_anchor: 1,
   },
   km: {
-    description: 'Kilometer',
+    description: 'kilometers',
     to_anchor: 1e3,
   },
 };
 
 const imperial: Record<LengthImperialUnits, Unit> = {
   mil: {
-    description: 'Mil',
+    description: 'mils',
     to_anchor: {
       numerator: 1,
       denominator: 12000,
     },
   },
   in: {
-    description: 'Inch',
+    description: 'inches',
     to_anchor: {
       numerator: 1,
       denominator: 12,
     },
   },
   yd: {
-    description: 'Yard',
+    description: 'yards',
     to_anchor: 3,
   },
   'ft-us': {
-    description: 'US Survey Foot',
+    description: 'US survey feet',
     to_anchor: 1.000002,
   },
   ft: {
-    description: 'Foot',
+    description: 'feet',
     to_anchor: 1,
   },
   fathom: {
-    description: 'Fathom',
+    description: 'fathoms',
     to_anchor: 6,
   },
   mi: {
-    description: 'Mile',
+    description: 'miles',
     to_anchor: 5280,
   },
   nMi: {
-    description: 'Nautical Mile',
+    description: 'nautical miles',
     to_anchor: {
       numerator: 1852,
       denominator: 0.3048,

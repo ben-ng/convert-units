@@ -12,84 +12,84 @@ export type DigitalIECByteUnits = 'KiB' | 'MiB' | 'GiB' | 'TiB';
 
 const bit: Record<DigitalBitUnits, Unit> = {
   bit: {
-    description: 'Bit',
+    description: 'bits',
     to_anchor: 1,
   },
   kb: {
-    description: 'Kilobit',
+    description: 'kilobits',
     to_anchor: 1e3,
   },
   Mb: {
-    description: 'Megabit',
+    description: 'megabits',
     to_anchor: 1e6,
   },
   Gb: {
-    description: 'Gigabit',
+    description: 'gigabits',
     to_anchor: 1e9,
   },
   Tb: {
-    description: 'Terabit',
+    description: 'terabits',
     to_anchor: 1e12,
   },
 };
 
 const byte: Record<DigitalByteUnits, Unit> = {
   byte: {
-    description: 'Byte',
+    description: 'bytes',
     to_anchor: 1,
   },
   kB: {
-    description: 'Kilobyte',
+    description: 'kilobytes',
     to_anchor: 1e3,
   },
   MB: {
-    description: 'Megabyte',
+    description: 'megabytes',
     to_anchor: 1e6,
   },
   GB: {
-    description: 'Gigabyte',
+    description: 'gigabytes',
     to_anchor: 1e9,
   },
   TB: {
-    description: 'Terabyte',
+    description: 'terabytes',
     to_anchor: 1e12,
   },
 };
 
 const IECBit: Record<DigitalIECBitUnits, Unit> = {
   Kib: {
-    description: 'Kibibit',
+    description: 'kibibits',
     to_anchor: 1,
   },
   Mib: {
-    description: 'Mebibit',
+    description: 'mebibits',
     to_anchor: 1024,
   },
   Gib: {
-    description: 'Gibibit',
+    description: 'gibibits',
     to_anchor: 1.048576e6,
   },
   Tib: {
-    description: 'Tebibit',
+    description: 'tebibits',
     to_anchor: 1.073741824e9,
   },
 };
 
 const IECByte: Record<DigitalIECByteUnits, Unit> = {
   KiB: {
-    description: 'Kibibyte',
+    description: 'kibibytes',
     to_anchor: 1,
   },
   MiB: {
-    description: 'Mebibyte',
+    description: 'mebibytes',
     to_anchor: 1024,
   },
   GiB: {
-    description: 'Gibibyte',
+    description: 'gibibytes',
     to_anchor: 1.048576e6,
   },
   TiB: {
-    description: 'Tebibyte',
+    description: 'tebibytes',
     to_anchor: 1.073741824e9,
   },
 };

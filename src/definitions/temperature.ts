@@ -8,12 +8,12 @@ export type TemperatureImperialUnits = 'F' | 'R';
 
 const metric: Record<TemperatureMetricUnits, Unit> = {
   C: {
-    description: 'degree Celsius',
+    description: 'degrees Celsius',
     to_anchor: 1,
     anchor_shift: 0,
   },
   K: {
-    description: 'Kelvin',
+    description: 'kelvins',
     to_anchor: 1,
     anchor_shift: 273.15,
   },
@@ -21,11 +21,11 @@ const metric: Record<TemperatureMetricUnits, Unit> = {
 
 const imperial: Record<TemperatureImperialUnits, Unit> = {
   F: {
-    description: 'degree Fahrenheit',
+    description: 'degrees Fahrenheit',
     to_anchor: 1,
   },
   R: {
-    description: 'degree Rankine',
+    description: 'degrees Rankine',
     to_anchor: 1,
     anchor_shift: 459.67,
   },

@@ -11,7 +11,7 @@ test('best mm', () => {
     expected = {
       val: 1.2,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -24,7 +24,7 @@ test('best mm even if an empty object is given', () => {
     expected = {
       val: 1.2,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -39,7 +39,7 @@ test('Should ignore exclude values that are not in the list of possibilities', (
     expected = {
       val: 1.2,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -52,7 +52,7 @@ test('Should ignore exclude if it is null or undefined', () => {
     expected = {
       val: 1.2,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -67,7 +67,7 @@ test('excludes measurements', () => {
     expected = {
       val: 120000,
       unit: 'cm',
-      description: 'Centimeter',
+      description: 'centimeters',
     };
   expect(actual).toEqual(expected);
 });
@@ -80,7 +80,7 @@ test('should convert to the chosen system', () => {
     expected = {
       val: 656.1679790026246,
       unit: 'fathom',
-      description: 'Fathom',
+      description: 'fathoms',
     };
   expect(actual).toEqual(expected);
 });
@@ -95,7 +95,7 @@ test('should exlude values and convert to the chosen system', () => {
     expected = {
       val: 1312.3359580052493,
       unit: 'yd',
-      description: 'Yard',
+      description: 'yards',
     };
   expect(actual).toEqual(expected);
 });
@@ -110,7 +110,7 @@ test('does not break when excluding from measurement', () => {
     expected = {
       val: 10000,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -123,7 +123,7 @@ test('pre-cut off number', () => {
     expected = {
       val: 900,
       unit: 'cm',
-      description: 'Centimeter',
+      description: 'centimeters',
     };
   expect(actual).toEqual(expected);
 });
@@ -136,7 +136,7 @@ test('Should ignore the cut off number if it is undefined (use default)', () => 
     expected = {
       val: 9,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -149,7 +149,7 @@ test('post-cut off number', () => {
     expected = {
       val: 10,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -162,7 +162,7 @@ test('when no conversion meets the cut-off', () => {
     expected = {
       val: 0.5,
       unit: 'nm',
-      description: 'Nanometer',
+      description: 'nanometers',
     };
   expect(actual).toEqual(expected);
 });
@@ -177,7 +177,7 @@ test('when no conversion meets the cut-off, cross-system', () => {
     expected = {
       val: 0.254,
       unit: 'nm',
-      description: 'Nanometer',
+      description: 'nanometers',
     };
   expect(actual).toEqual(expected);
 });
@@ -190,7 +190,7 @@ test('when no conversion meets the cut-off, negative', () => {
     expected = {
       val: -0.5,
       unit: 'nm',
-      description: 'Nanometer',
+      description: 'nanometers',
     };
   expect(actual).toEqual(expected);
 });
@@ -206,7 +206,7 @@ test('return the original value/unit if all possible units are excluded', () => 
     expected = {
       val: 10,
       unit: 'km',
-      description: 'Kilometer',
+      description: 'kilometers',
     };
   expect(actual).toEqual(expected);
 });
@@ -222,7 +222,7 @@ test('return the original value/unit the convert value is zero', () => {
     expected = {
       val: 0,
       unit: 'km',
-      description: 'Kilometer',
+      description: 'kilometers',
     };
   expect(actual).toEqual(expected);
 });
@@ -235,7 +235,7 @@ test('zero stays in its input unit', () => {
     expected = {
       val: 0,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -248,7 +248,7 @@ test('negative zero is treated as zero', () => {
     expected = {
       val: 0,
       unit: 'cm',
-      description: 'Centimeter',
+      description: 'centimeters',
     };
   expect(actual).toEqual(expected);
 });
@@ -261,7 +261,7 @@ test('zero uses the anchor unit of a requested system', () => {
     expected = {
       val: 0,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });
@@ -311,7 +311,7 @@ test('Negative numbers should work exactly the same way as positive numbers', ()
     expected = {
       val: -6.596848,
       unit: 'MW',
-      description: 'Megawatt',
+      description: 'megawatts',
     };
   expect(actual).toEqual(expected);
 });
@@ -324,7 +324,7 @@ test('best mm with negative numbers', () => {
     expected = {
       val: -1.2,
       unit: 'm',
-      description: 'Meter',
+      description: 'meters',
     };
   expect(actual).toEqual(expected);
 });

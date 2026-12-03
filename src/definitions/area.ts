@@ -8,74 +8,74 @@ export type AreaImperialUnits = 'in2' | 'yd2' | 'ft2' | 'ac' | 'mi2';
 
 const metric: Record<AreaMetricUnits, Unit> = {
   nm2: {
-    description: 'Square Nanometer',
+    description: 'square nanometers',
     to_anchor: 1e-18,
   },
   μm2: {
-    description: 'Square Micrometer',
+    description: 'square micrometers',
     to_anchor: 1e-12,
   },
   mm2: {
-    description: 'Square Millimeter',
+    description: 'square millimeters',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   cm2: {
-    description: 'Square Centimeter',
+    description: 'square centimeters',
     to_anchor: {
       numerator: 1,
       denominator: 1e4,
     },
   },
   dm2: {
-    description: 'Square Decimeter',
+    description: 'square decimeters',
     to_anchor: {
       numerator: 1,
       denominator: 100,
     },
   },
   m2: {
-    description: 'Square Meter',
+    description: 'square meters',
     to_anchor: 1,
   },
   a: {
-    description: 'Are',
+    description: 'ares',
     to_anchor: 100,
   },
   ha: {
-    description: 'Hectare',
+    description: 'hectares',
     to_anchor: 1e4,
   },
   km2: {
-    description: 'Square Kilometer',
+    description: 'square kilometers',
     to_anchor: 1e6,
   },
 };
 
 const imperial: Record<AreaImperialUnits, Unit> = {
   in2: {
-    description: 'Square Inch',
+    description: 'square inches',
     to_anchor: {
       numerator: 1,
       denominator: 144,
     },
   },
   yd2: {
-    description: 'Square Yard',
+    description: 'square yards',
     to_anchor: 9,
   },
   ft2: {
-    description: 'Square Foot',
+    description: 'square feet',
     to_anchor: 1,
   },
   ac: {
-    description: 'Acre',
+    description: 'acres',
     to_anchor: 43560,
   },
   mi2: {
-    description: 'Square Mile',
+    description: 'square miles',
     to_anchor: 27878400,
   },
 };

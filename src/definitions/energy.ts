@@ -9,58 +9,58 @@ export type EnergyNutritionUnits = 'kcal' | 'cal';
 
 const SI: Record<EnergySIUnits, Unit> = {
   Ws: {
-    description: 'Watt-second',
+    description: 'watt-seconds',
     to_anchor: 1,
   },
   Wm: {
-    description: 'Watt-minute',
+    description: 'watt-minutes',
     to_anchor: 60,
   },
   Wh: {
-    description: 'Watt-hour',
+    description: 'watt-hours',
     to_anchor: 3600,
   },
   mWh: {
-    description: 'Milliwatt-hour',
+    description: 'milliwatt-hours',
     to_anchor: 3.6,
   },
   kWh: {
-    description: 'Kilowatt-hour',
+    description: 'kilowatt-hours',
     to_anchor: 3.6e6,
   },
   MWh: {
-    description: 'Megawatt-hour',
+    description: 'megawatt-hours',
     to_anchor: 3.6e9,
   },
   GWh: {
-    description: 'Gigawatt-hour',
+    description: 'gigawatt-hours',
     to_anchor: 3.6e12,
   },
   J: {
-    description: 'Joule',
+    description: 'joules',
     to_anchor: 1,
   },
   kJ: {
-    description: 'Kilojoule',
+    description: 'kilojoules',
     to_anchor: 1000,
   },
   MJ: {
-    description: 'Megajoule',
+    description: 'megajoules',
     to_anchor: 1e6,
   },
   GJ: {
-    description: 'Gigajoule',
+    description: 'gigajoules',
     to_anchor: 1e9,
   },
 };
 
 const nutrition: Record<EnergyNutritionUnits, Unit> = {
   cal: {
-    description: 'calorie',
+    description: 'calories',
     to_anchor: 1,
   },
   kcal: {
-    description: 'Kilocalorie',
+    description: 'kilocalories',
     to_anchor: 1000,
   },
 };

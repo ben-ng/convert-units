@@ -36,156 +36,156 @@ export type VolumeImperialUnits =
 
 const metric: Record<VolumeMetricUnits, Unit> = {
   mm3: {
-    description: 'Cubic Millimeter',
+    description: 'cubic millimeters',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   cm3: {
-    description: 'Cubic Centimeter',
+    description: 'cubic centimeters',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   dm3: {
-    description: 'Cubic Decimeter',
+    description: 'cubic decimeters',
     to_anchor: 1,
   },
   ml: {
-    description: 'Milliliter',
+    description: 'milliliters',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   cl: {
-    description: 'Centiliter',
+    description: 'centiliters',
     to_anchor: {
       numerator: 1,
       denominator: 100,
     },
   },
   dl: {
-    description: 'Deciliter',
+    description: 'deciliters',
     to_anchor: {
       numerator: 1,
       denominator: 10,
     },
   },
   l: {
-    description: 'Liter',
+    description: 'liters',
     to_anchor: 1,
   },
   kl: {
-    description: 'Kiloliter',
+    description: 'kiloliters',
     to_anchor: 1e3,
   },
   Ml: {
-    description: 'Megaliter',
+    description: 'megaliters',
     to_anchor: 1e6,
   },
   Gl: {
-    description: 'Gigaliter',
+    description: 'gigaliters',
     to_anchor: 1e9,
   },
   m3: {
-    description: 'Cubic meter',
+    description: 'cubic meters',
     to_anchor: 1e3,
   },
   km3: {
-    description: 'Cubic kilometer',
+    description: 'cubic kilometers',
     to_anchor: 1e12,
   },
 
   // Swedish units
   krm: {
-    description: 'Kryddmått',
+    description: 'kryddmått',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   tsk: {
-    description: 'Tesked',
+    description: 'teskedar',
     to_anchor: {
       numerator: 5,
       denominator: 1e3,
     },
   },
   msk: {
-    description: 'Matsked',
+    description: 'matskedar',
     to_anchor: {
       numerator: 15,
       denominator: 1e3,
     },
   },
   kkp: {
-    description: 'Kaffekopp',
+    description: 'kaffekoppar',
     to_anchor: {
       numerator: 150,
       denominator: 1e3,
     },
   },
   glas: {
-    description: 'Glas',
+    description: 'glas',
     to_anchor: {
       numerator: 200,
       denominator: 1e3,
     },
   },
   kanna: {
-    description: 'Kanna',
+    description: 'kannor',
     to_anchor: 2.617,
   },
 };
 
 const imperial: Record<VolumeImperialUnits, Unit> = {
   tsp: {
-    description: 'Teaspoon',
+    description: 'teaspoons',
     to_anchor: {
       numerator: 1,
       denominator: 6,
     },
   },
   Tbs: {
-    description: 'Tablespoon',
+    description: 'tablespoons',
     to_anchor: {
       numerator: 1,
       denominator: 2,
     },
   },
   in3: {
-    description: 'Cubic inch',
+    description: 'cubic inches',
     to_anchor: 0.5541125541125541, // 1 / 1.8046875 (1 fl-oz = 231/128 in3)
   },
   'fl-oz': {
-    description: 'Fluid Ounce',
+    description: 'fluid ounces',
     to_anchor: 1,
   },
   cup: {
-    description: 'Cup',
+    description: 'cups',
     to_anchor: 8,
   },
   pnt: {
-    description: 'Pint',
+    description: 'pints',
     to_anchor: 16,
   },
   qt: {
-    description: 'Quart',
+    description: 'quarts',
     to_anchor: 32,
   },
   gal: {
-    description: 'Gallon',
+    description: 'gallons',
     to_anchor: 128,
   },
   ft3: {
-    description: 'Cubic foot',
+    description: 'cubic feet',
     to_anchor: 957.5064935064935, // 1728 in3
   },
   yd3: {
-    description: 'Cubic yard',
+    description: 'cubic yards',
     to_anchor: 25852.675324675325, // 27 ft3
   },
 };

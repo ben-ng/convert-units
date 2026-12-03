@@ -18,63 +18,63 @@ export type TimeSIUnits =
 
 const SI: Record<TimeSIUnits, Unit> = {
   ns: {
-    description: 'Nanosecond',
+    description: 'nanoseconds',
     to_anchor: {
       numerator: 1,
       denominator: 1e9,
     },
   },
   mu: {
-    description: 'Microsecond',
+    description: 'microseconds',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   ms: {
-    description: 'Millisecond',
+    description: 'milliseconds',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   s: {
-    description: 'Second',
+    description: 'seconds',
     to_anchor: 1,
   },
   min: {
-    description: 'Minute',
+    description: 'minutes',
     to_anchor: 60,
   },
   h: {
-    description: 'Hour',
+    description: 'hours',
     to_anchor: 3.6e3, // 60 * 60
   },
   d: {
-    description: 'Day',
+    description: 'days',
     to_anchor: 8.64e4, // 60 * 60 * 24
   },
   week: {
-    description: 'Week',
+    description: 'weeks',
     to_anchor: 6.048e5, // 60 * 60 * 24 * 7
   },
   month: {
-    description: 'Month',
+    description: 'months',
     to_anchor: {
       numerator: 3.15576e7, // 60 * 60 * 24 * 365.25
       denominator: 12,
     },
   },
   year: {
-    description: 'Year',
+    description: 'years',
     to_anchor: 3.15576e7, // 60 * 60 * 24 * 365.25,
   },
   decade: {
-    description: 'Decade',
+    description: 'decades',
     to_anchor: 3.15576e8, // 60 * 60 * 24 * 365.25 * 10,
   },
   century: {
-    description: 'Century',
+    description: 'centuries',
     to_anchor: 3.15576e9, // 60 * 60 * 24 * 365.25 * 100,
   },
 };

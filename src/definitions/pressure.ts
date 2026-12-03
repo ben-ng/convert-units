@@ -8,33 +8,33 @@ export type PressureImperialUnits = 'psi' | 'ksi' | 'inHg';
 
 const metric: Record<PressureMetricUnits, Unit> = {
   Pa: {
-    description: 'pascal',
+    description: 'pascals',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   kPa: {
-    description: 'kilopascal',
+    description: 'kilopascals',
     to_anchor: 1,
   },
   MPa: {
-    description: 'megapascal',
+    description: 'megapascals',
     to_anchor: 1e3,
   },
   hPa: {
-    description: 'hectopascal',
+    description: 'hectopascals',
     to_anchor: {
       numerator: 1,
       denominator: 10,
     },
   },
   mbar: {
-    description: 'millibar',
+    description: 'millibars',
     to_anchor: 1e-1,
   },
   bar: {
-    description: 'bar',
+    description: 'bars',
     to_anchor: 100,
   },
   torr: {
@@ -45,29 +45,29 @@ const metric: Record<PressureMetricUnits, Unit> = {
     },
   },
   mH2O: {
-    description: 'meter of water at 4 °C',
+    description: 'meters of water at 4 °C',
     to_anchor: 9.80665,
   },
   mmHg: {
-    description: 'millimeter of mercury',
+    description: 'millimeters of mercury',
     to_anchor: 0.133322,
   },
 };
 
 const imperial: Record<PressureImperialUnits, Unit> = {
   psi: {
-    description: 'pound per square inch',
+    description: 'pounds per square inch',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   ksi: {
-    description: 'kilopound per square inch',
+    description: 'kilopounds per square inch',
     to_anchor: 1,
   },
   inHg: {
-    description: 'Inch of mercury',
+    description: 'inches of mercury',
     to_anchor: 4.91154e-4,
   },
 };

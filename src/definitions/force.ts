@@ -6,19 +6,19 @@ export type ForceSIUnits = 'N' | 'kN' | 'lbf' | 'kgf';
 
 const SI: Record<ForceSIUnits, Unit> = {
   N: {
-    description: 'Newton',
+    description: 'newtons',
     to_anchor: 1,
   },
   kN: {
-    description: 'Kilonewton',
+    description: 'kilonewtons',
     to_anchor: 1000,
   },
   lbf: {
-    description: 'Pound-force',
+    description: 'pounds-force',
     to_anchor: 4.4482216152605, // 0.45359237 kg × 9.80665 m/s²
   },
   kgf: {
-    description: 'Kilogram-force',
+    description: 'kilograms-force',
     to_anchor: 9.80665,
   },
 };

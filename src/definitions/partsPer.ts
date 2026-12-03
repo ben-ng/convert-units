@@ -6,19 +6,19 @@ export type PartsPerSIUnits = 'ppm' | 'ppb' | 'ppt' | 'ppq';
 
 const SI: Record<PartsPerSIUnits, Unit> = {
   ppm: {
-    description: 'Part per million',
+    description: 'parts per million',
     to_anchor: 1,
   },
   ppb: {
-    description: 'Part per billion',
+    description: 'parts per billion',
     to_anchor: 1e-3,
   },
   ppt: {
-    description: 'Part per trillion',
+    description: 'parts per trillion',
     to_anchor: 1e-6,
   },
   ppq: {
-    description: 'Part per quadrillion',
+    description: 'parts per quadrillion',
     to_anchor: 1e-9,
   },
 };

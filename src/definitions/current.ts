@@ -6,23 +6,23 @@ export type CurrentSIUnits = 'A' | 'μA' | 'mA' | 'kA' | 'MA';
 
 const SI: Record<CurrentSIUnits, Unit> = {
   A: {
-    description: 'Ampere',
+    description: 'amperes',
     to_anchor: 1,
   },
   μA: {
-    description: 'Microampere',
+    description: 'microamperes',
     to_anchor: 1e-6,
   },
   mA: {
-    description: 'Milliampere',
+    description: 'milliamperes',
     to_anchor: 1e-3,
   },
   kA: {
-    description: 'Kiloampere',
+    description: 'kiloamperes',
     to_anchor: 1e3,
   },
   MA: {
-    description: 'Megaampere',
+    description: 'megaamperes',
     to_anchor: 1e6,
   },
 };

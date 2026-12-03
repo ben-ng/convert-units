@@ -21,7 +21,7 @@ function isFraction(value: unknown): value is Fraction {
 
 export interface Unit {
   /**
-   * Developer-facing description of the unit, e.g. `'US Survey Foot'` for
+   * Developer-facing description of the unit, e.g. `'US survey feet'` for
    * `ft-us`. Not localized and not intended for display to end users.
    */
   description: string;

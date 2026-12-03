@@ -19,55 +19,55 @@ export type PiecesUnitUnits =
 
 const unit: Record<PiecesUnitUnits, Unit> = {
   pcs: {
-    description: 'Piece',
+    description: 'pieces',
     to_anchor: 1,
   },
   'bk-doz': {
-    description: "Baker's dozen",
+    description: "baker's dozens",
     to_anchor: 13,
   },
   cp: {
-    description: 'Couple',
+    description: 'couples',
     to_anchor: 2,
   },
   'doz-doz': {
-    description: 'Dozen Dozen',
+    description: 'dozen dozen',
     to_anchor: 144,
   },
   doz: {
-    description: 'Dozen',
+    description: 'dozens',
     to_anchor: 12,
   },
   'gr-gr': {
-    description: 'Great Gross',
+    description: 'great gross',
     to_anchor: 1728,
   },
   gros: {
-    description: 'Gross',
+    description: 'gross',
     to_anchor: 144,
   },
   'half-dozen': {
-    description: 'Half Dozen',
+    description: 'half dozens',
     to_anchor: 6,
   },
   'long-hundred': {
-    description: 'Long Hundred',
+    description: 'long hundreds',
     to_anchor: 120,
   },
   ream: {
-    description: 'Ream',
+    description: 'reams',
     to_anchor: 500,
   },
   scores: {
-    description: 'Score',
+    description: 'scores',
     to_anchor: 20,
   },
   'sm-gr': {
-    description: 'Small Gross',
+    description: 'small gross',
     to_anchor: 120,
   },
   trio: {
-    description: 'Trio',
+    description: 'trios',
     to_anchor: 3,
   },
 };

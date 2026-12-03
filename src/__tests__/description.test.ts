@@ -36,11 +36,11 @@ test('describe returns the description', () => {
     abbr: 'ft-us',
     measure: 'length',
     system: 'imperial',
-    description: 'US Survey Foot',
+    description: 'US survey feet',
   });
-  expect(convertAll().describe('kgf').description).toBe('Kilogram-force');
-  expect(convertAll().describe('nMi').description).toBe('Nautical Mile');
-  expect(convertAll().describe('C').description).toBe('degree Celsius');
+  expect(convertAll().describe('kgf').description).toBe('kilograms-force');
+  expect(convertAll().describe('nMi').description).toBe('nautical miles');
+  expect(convertAll().describe('C').description).toBe('degrees Celsius');
 });
 
 test('list returns the description', () => {
@@ -55,7 +55,7 @@ test('list returns the description', () => {
     abbr: 'm',
     measure: 'length',
     system: 'metric',
-    description: 'Meter',
+    description: 'meters',
   });
 });
 
@@ -71,7 +71,7 @@ test('toBest returns the description of the best unit', () => {
   expect(convertAll(12000).from('mm').toBest()).toStrictEqual({
     val: 12,
     unit: 'm',
-    description: 'Meter',
+    description: 'meters',
   });
 });
 

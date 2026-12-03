@@ -10,22 +10,22 @@ export type MassFlowRateImperialUnits = 'lb/s' | 'lb/h';
 
 const metric: Record<MassFlowRateMetricUnits, Unit> = {
   'kg/s': {
-    description: 'Kilogram per second',
+    description: 'kilograms per second',
     to_anchor: 1,
   },
   'kg/min': {
-    description: 'Kilogram per minute',
+    description: 'kilograms per minute',
     to_anchor: 1 / 60,
   },
   'kg/h': {
-    description: 'Kilogram per hour',
+    description: 'kilograms per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6e3,
     },
   },
   'mt/h': {
-    description: 'Metric ton per hour',
+    description: 'metric tons per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6,
@@ -35,11 +35,11 @@ const metric: Record<MassFlowRateMetricUnits, Unit> = {
 
 const imperial: Record<MassFlowRateImperialUnits, Unit> = {
   'lb/s': {
-    description: 'Pound per second',
+    description: 'pounds per second',
     to_anchor: 1,
   },
   'lb/h': {
-    description: 'Pound per hour',
+    description: 'pounds per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6e3,

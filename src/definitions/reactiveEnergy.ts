@@ -7,23 +7,23 @@ export type ReactiveEnergySIUnits =
 
 const SI: Record<ReactiveEnergySIUnits, Unit> = {
   VARh: {
-    description: 'Volt-Ampere Reactive Hour',
+    description: 'volt-ampere reactive hours',
     to_anchor: 1,
   },
   mVARh: {
-    description: 'Millivolt-Ampere Reactive Hour',
+    description: 'millivolt-ampere reactive hours',
     to_anchor: 1e-3,
   },
   kVARh: {
-    description: 'Kilovolt-Ampere Reactive Hour',
+    description: 'kilovolt-ampere reactive hours',
     to_anchor: 1e3,
   },
   MVARh: {
-    description: 'Megavolt-Ampere Reactive Hour',
+    description: 'megavolt-ampere reactive hours',
     to_anchor: 1e6,
   },
   GVARh: {
-    description: 'Gigavolt-Ampere Reactive Hour',
+    description: 'gigavolt-ampere reactive hours',
     to_anchor: 1e9,
   },
 };

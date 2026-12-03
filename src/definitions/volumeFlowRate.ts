@@ -55,262 +55,262 @@ export type VolumeFlowRateImperialUnits =
 
 const metric: Record<VolumeFlowRateMetricUnits, Unit> = {
   'mm3/s': {
-    description: 'Cubic Millimeter per second',
+    description: 'cubic millimeters per second',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   'cm3/s': {
-    description: 'Cubic Centimeter per second',
+    description: 'cubic centimeters per second',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   'dm3/s': {
-    description: 'Cubic Decimeter per second',
+    description: 'cubic decimeters per second',
     to_anchor: 1,
   },
   'dm3/min': {
-    description: 'Cubic Decimeter per minute',
+    description: 'cubic decimeters per minute',
     to_anchor: 1 / 60,
   },
   'dm3/h': {
-    description: 'Cubic Decimeter per hour',
+    description: 'cubic decimeters per hour',
     to_anchor: 1 / 3600,
   },
   'dm3/d': {
-    description: 'Cubic Decimeter per day',
+    description: 'cubic decimeters per day',
     to_anchor: 1 / 86400,
   },
   'dm3/a': {
-    description: 'Cubic Decimeter per year',
+    description: 'cubic decimeters per year',
     to_anchor: 1 / 31557600,
   },
   'ml/s': {
-    description: 'Milliliter per second',
+    description: 'milliliters per second',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   'cl/s': {
-    description: 'Centiliter per second',
+    description: 'centiliters per second',
     to_anchor: {
       numerator: 1,
       denominator: 100,
     },
   },
   'dl/s': {
-    description: 'Deciliter per second',
+    description: 'deciliters per second',
     to_anchor: {
       numerator: 1,
       denominator: 10,
     },
   },
   'l/s': {
-    description: 'Liter per second',
+    description: 'liters per second',
     to_anchor: 1,
   },
   'l/min': {
-    description: 'Liter per minute',
+    description: 'liters per minute',
     to_anchor: {
       numerator: 1,
       denominator: 60,
     },
   },
   'l/h': {
-    description: 'Liter per hour',
+    description: 'liters per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6e3,
     },
   },
   'l/d': {
-    description: 'Liter per day',
+    description: 'liters per day',
     to_anchor: 1 / 86400,
   },
   'l/a': {
-    description: 'Liter per year',
+    description: 'liters per year',
     to_anchor: 1 / 31557600,
   },
   'kl/s': {
-    description: 'Kiloliter per second',
+    description: 'kiloliters per second',
     to_anchor: 1e3,
   },
   'kl/min': {
-    description: 'Kiloliter per minute',
+    description: 'kiloliters per minute',
     to_anchor: {
       numerator: 50,
       denominator: 3,
     },
   },
   'kl/h': {
-    description: 'Kiloliter per hour',
+    description: 'kiloliters per hour',
     to_anchor: {
       numerator: 5,
       denominator: 18,
     },
   },
   'm3/s': {
-    description: 'Cubic meter per second',
+    description: 'cubic meters per second',
     to_anchor: 1e3,
   },
   'm3/min': {
-    description: 'Cubic meter per minute',
+    description: 'cubic meters per minute',
     to_anchor: {
       numerator: 50,
       denominator: 3,
     },
   },
   'm3/h': {
-    description: 'Cubic meter per hour',
+    description: 'cubic meters per hour',
     to_anchor: {
       numerator: 5,
       denominator: 18,
     },
   },
   'm3/d': {
-    description: 'Cubic meter per day',
+    description: 'cubic meters per day',
     to_anchor: 5 / 432,
   },
   'm3/a': {
-    description: 'Cubic meter per year',
+    description: 'cubic meters per year',
     to_anchor: 5 / 157788,
   },
   'km3/s': {
-    description: 'Cubic kilometer per second',
+    description: 'cubic kilometers per second',
     to_anchor: 1e12,
   },
 };
 
 const imperial: Record<VolumeFlowRateImperialUnits, Unit> = {
   'tsp/s': {
-    description: 'Teaspoon per second',
+    description: 'teaspoons per second',
     to_anchor: {
       numerator: 1,
       denominator: 6,
     },
   },
   'Tbs/s': {
-    description: 'Tablespoon per second',
+    description: 'tablespoons per second',
     to_anchor: {
       numerator: 1,
       denominator: 2,
     },
   },
   'in3/s': {
-    description: 'Cubic inch per second',
+    description: 'cubic inches per second',
     to_anchor: 0.5541125541125541,
   },
   'in3/min': {
-    description: 'Cubic inch per minute',
+    description: 'cubic inches per minute',
     to_anchor: {
       numerator: 0.5541125541125541,
       denominator: 60,
     },
   },
   'in3/h': {
-    description: 'Cubic inch per hour',
+    description: 'cubic inches per hour',
     to_anchor: {
       numerator: 0.5541125541125541,
       denominator: 3.6e3,
     },
   },
   'fl-oz/s': {
-    description: 'Fluid Ounce per second',
+    description: 'fluid ounces per second',
     to_anchor: 1,
   },
   'fl-oz/min': {
-    description: 'Fluid Ounce per minute',
+    description: 'fluid ounces per minute',
     to_anchor: {
       numerator: 1,
       denominator: 60,
     },
   },
   'fl-oz/h': {
-    description: 'Fluid Ounce per hour',
+    description: 'fluid ounces per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6e3,
     },
   },
   'cup/s': {
-    description: 'Cup per second',
+    description: 'cups per second',
     to_anchor: 8,
   },
   'pnt/s': {
-    description: 'Pint per second',
+    description: 'pints per second',
     to_anchor: 16,
   },
   'pnt/min': {
-    description: 'Pint per minute',
+    description: 'pints per minute',
     to_anchor: {
       numerator: 4,
       denominator: 15,
     },
   },
   'pnt/h': {
-    description: 'Pint per hour',
+    description: 'pints per hour',
     to_anchor: {
       numerator: 1,
       denominator: 225,
     },
   },
   'qt/s': {
-    description: 'Quart per second',
+    description: 'quarts per second',
     to_anchor: 32,
   },
   'gal/s': {
-    description: 'Gallon per second',
+    description: 'gallons per second',
     to_anchor: 128,
   },
   'gal/min': {
-    description: 'Gallon per minute',
+    description: 'gallons per minute',
     to_anchor: {
       numerator: 32,
       denominator: 15,
     },
   },
   'gal/h': {
-    description: 'Gallon per hour',
+    description: 'gallons per hour',
     to_anchor: {
       numerator: 8,
       denominator: 225,
     },
   },
   'ft3/s': {
-    description: 'Cubic foot per second',
+    description: 'cubic feet per second',
     to_anchor: 957.5064935064935,
   },
   'ft3/min': {
-    description: 'Cubic foot per minute',
+    description: 'cubic feet per minute',
     to_anchor: {
       numerator: 957.5064935064935,
       denominator: 60,
     },
   },
   'ft3/h': {
-    description: 'Cubic foot per hour',
+    description: 'cubic feet per hour',
     to_anchor: {
       numerator: 957.5064935064935,
       denominator: 3.6e3,
     },
   },
   'yd3/s': {
-    description: 'Cubic yard per second',
+    description: 'cubic yards per second',
     to_anchor: 25852.675324675325,
   },
   'yd3/min': {
-    description: 'Cubic yard per minute',
+    description: 'cubic yards per minute',
     to_anchor: {
       numerator: 25852.675324675325,
       denominator: 60,
     },
   },
   'yd3/h': {
-    description: 'Cubic yard per hour',
+    description: 'cubic yards per hour',
     to_anchor: {
       numerator: 25852.675324675325,
       denominator: 3.6e3,

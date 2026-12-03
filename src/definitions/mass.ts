@@ -7,51 +7,51 @@ export type MassImperialUnits = 'oz' | 'lb' | 'st' | 't';
 
 const metric: Record<MassMetricUnits, Unit> = {
   mcg: {
-    description: 'Microgram',
+    description: 'micrograms',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   mg: {
-    description: 'Milligram',
+    description: 'milligrams',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   g: {
-    description: 'Gram',
+    description: 'grams',
     to_anchor: 1,
   },
   kg: {
-    description: 'Kilogram',
+    description: 'kilograms',
     to_anchor: 1e3,
   },
   mt: {
-    description: 'Metric Tonne',
+    description: 'metric tonnes',
     to_anchor: 1e6,
   },
 };
 
 const imperial: Record<MassImperialUnits, Unit> = {
   oz: {
-    description: 'Ounce',
+    description: 'ounces',
     to_anchor: {
       numerator: 1,
       denominator: 16,
     },
   },
   lb: {
-    description: 'Pound',
+    description: 'pounds',
     to_anchor: 1,
   },
   st: {
-    description: 'Stone',
+    description: 'stones',
     to_anchor: 14,
   },
   t: {
-    description: 'Short ton',
+    description: 'short tons',
     to_anchor: 2e3,
   },
 };

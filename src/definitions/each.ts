@@ -6,11 +6,11 @@ export type EachMetricUnits = 'ea' | 'dz';
 
 const metric: Record<EachMetricUnits, Unit> = {
   ea: {
-    description: 'Each',
+    description: 'each',
     to_anchor: 1,
   },
   dz: {
-    description: 'Dozen',
+    description: 'dozens',
     to_anchor: 12,
   },
 };

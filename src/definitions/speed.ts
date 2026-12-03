@@ -7,38 +7,38 @@ export type SpeedImperialUnits = 'mph' | 'knot' | 'ft/s' | 'ft/min' | 'in/h';
 
 const metric: Record<SpeedMetricUnits, Unit> = {
   'm/s': {
-    description: 'Meter per second',
+    description: 'meters per second',
     to_anchor: 3.6,
   },
   'km/h': {
-    description: 'Kilometer per hour',
+    description: 'kilometers per hour',
     to_anchor: 1,
   },
   'mm/h': {
-    description: 'Millimeter per hour',
+    description: 'millimeters per hour',
     to_anchor: 1e-6,
   },
 };
 
 const imperial: Record<SpeedImperialUnits, Unit> = {
   mph: {
-    description: 'Mile per hour',
+    description: 'miles per hour',
     to_anchor: 1,
   },
   knot: {
-    description: 'Knot',
+    description: 'knots',
     to_anchor: 1852 / 1609.344,
   },
   'ft/s': {
-    description: 'Foot per second',
+    description: 'feet per second',
     to_anchor: 3600 / 5280,
   },
   'ft/min': {
-    description: 'Foot per minute',
+    description: 'feet per minute',
     to_anchor: 60 / 5280,
   },
   'in/h': {
-    description: 'Inch per hour',
+    description: 'inches per hour',
     to_anchor: 1 / 63360,
   },
 };

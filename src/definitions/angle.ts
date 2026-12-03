@@ -6,32 +6,32 @@ export type AngleSIUnits = 'rad' | 'deg' | 'grad' | 'arcmin' | 'arcsec';
 
 const SI: Record<AngleSIUnits, Unit> = {
   rad: {
-    description: 'radian',
+    description: 'radians',
     to_anchor: {
       numerator: 180,
       denominator: Math.PI,
     },
   },
   deg: {
-    description: 'degree',
+    description: 'degrees',
     to_anchor: 1,
   },
   grad: {
-    description: 'gradian',
+    description: 'gradians',
     to_anchor: {
       numerator: 9,
       denominator: 10,
     },
   },
   arcmin: {
-    description: 'arcminute',
+    description: 'arcminutes',
     to_anchor: {
       numerator: 1,
       denominator: 60,
     },
   },
   arcsec: {
-    description: 'arcsecond',
+    description: 'arcseconds',
     to_anchor: {
       numerator: 1,
       denominator: 3600,
