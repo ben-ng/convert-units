@@ -8,20 +8,14 @@ export type AcidityPOHUnits = 'pOH';
 
 const pH: Record<AcidityPHUnits, Unit> = {
   pH: {
-    name: {
-      singular: 'pH',
-      plural: 'pH',
-    },
+    description: 'pH',
     to_anchor: 1,
   },
 };
 
 const pOH: Record<AcidityPOHUnits, Unit> = {
   pOH: {
-    name: {
-      singular: 'pOH',
-      plural: 'pOH',
-    },
+    description: 'pOH',
     to_anchor: 1,
   },
 };

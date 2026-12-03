@@ -6,38 +6,23 @@ export type VoltageSIUnits = 'V' | 'μV' | 'mV' | 'kV' | 'MV';
 
 const SI: Record<VoltageSIUnits, Unit> = {
   V: {
-    name: {
-      singular: 'Volt',
-      plural: 'Volts',
-    },
+    description: 'Volt',
     to_anchor: 1,
   },
   μV: {
-    name: {
-      singular: 'Microvolt',
-      plural: 'Microvolts',
-    },
+    description: 'Microvolt',
     to_anchor: 1e-6,
   },
   mV: {
-    name: {
-      singular: 'Millivolt',
-      plural: 'Millivolts',
-    },
+    description: 'Millivolt',
     to_anchor: 1e-3,
   },
   kV: {
-    name: {
-      singular: 'Kilovolt',
-      plural: 'Kilovolts',
-    },
+    description: 'Kilovolt',
     to_anchor: 1e3,
   },
   MV: {
-    name: {
-      singular: 'Megavolt',
-      plural: 'Megavolts',
-    },
+    description: 'Megavolt',
     to_anchor: 1e6,
   },
 };

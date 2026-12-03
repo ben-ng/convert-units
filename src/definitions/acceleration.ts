@@ -6,24 +6,15 @@ export type AccelerationMetricUnits = 'g-force' | 'm/s2' | 'g0';
 
 const metric: Record<AccelerationMetricUnits, Unit> = {
   'g-force': {
-    name: {
-      singular: 'g-force',
-      plural: 'g-forces',
-    },
+    description: 'g-force',
     to_anchor: 9.80665,
   },
   'm/s2': {
-    name: {
-      singular: 'Metre per second squared',
-      plural: 'Metres per second squared',
-    },
+    description: 'Meter per second squared',
     to_anchor: 1,
   },
   g0: {
-    name: {
-      singular: 'Standard Gravity',
-      plural: 'Standard Gravities',
-    },
+    description: 'Standard Gravity',
     to_anchor: 9.80665,
   },
 };

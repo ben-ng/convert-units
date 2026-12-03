@@ -12,138 +12,84 @@ export type DigitalIECByteUnits = 'KiB' | 'MiB' | 'GiB' | 'TiB';
 
 const bit: Record<DigitalBitUnits, Unit> = {
   bit: {
-    name: {
-      singular: 'Bit',
-      plural: 'Bits',
-    },
+    description: 'Bit',
     to_anchor: 1,
   },
   kb: {
-    name: {
-      singular: 'Kilobit',
-      plural: 'Kilobits',
-    },
+    description: 'Kilobit',
     to_anchor: 1e3,
   },
   Mb: {
-    name: {
-      singular: 'Megabit',
-      plural: 'Megabits',
-    },
+    description: 'Megabit',
     to_anchor: 1e6,
   },
   Gb: {
-    name: {
-      singular: 'Gigabit',
-      plural: 'Gigabits',
-    },
+    description: 'Gigabit',
     to_anchor: 1e9,
   },
   Tb: {
-    name: {
-      singular: 'Terabit',
-      plural: 'Terabits',
-    },
+    description: 'Terabit',
     to_anchor: 1e12,
   },
 };
 
 const byte: Record<DigitalByteUnits, Unit> = {
   byte: {
-    name: {
-      singular: 'Byte',
-      plural: 'Bytes',
-    },
+    description: 'Byte',
     to_anchor: 1,
   },
   kB: {
-    name: {
-      singular: 'Kilobyte',
-      plural: 'Kilobytes',
-    },
+    description: 'Kilobyte',
     to_anchor: 1e3,
   },
   MB: {
-    name: {
-      singular: 'Megabyte',
-      plural: 'Megabytes',
-    },
+    description: 'Megabyte',
     to_anchor: 1e6,
   },
   GB: {
-    name: {
-      singular: 'Gigabyte',
-      plural: 'Gigabytes',
-    },
+    description: 'Gigabyte',
     to_anchor: 1e9,
   },
   TB: {
-    name: {
-      singular: 'Terabyte',
-      plural: 'Terabytes',
-    },
+    description: 'Terabyte',
     to_anchor: 1e12,
   },
 };
 
 const IECBit: Record<DigitalIECBitUnits, Unit> = {
   Kib: {
-    name: {
-      singular: 'Kibibit',
-      plural: 'Kibibits',
-    },
+    description: 'Kibibit',
     to_anchor: 1,
   },
   Mib: {
-    name: {
-      singular: 'Mebibit',
-      plural: 'Mebibits',
-    },
+    description: 'Mebibit',
     to_anchor: 1024,
   },
   Gib: {
-    name: {
-      singular: 'Gibibit',
-      plural: 'Gibibits',
-    },
+    description: 'Gibibit',
     to_anchor: 1.048576e6,
   },
   Tib: {
-    name: {
-      singular: 'Tebibit',
-      plural: 'Tebibits',
-    },
+    description: 'Tebibit',
     to_anchor: 1.073741824e9,
   },
 };
 
 const IECByte: Record<DigitalIECByteUnits, Unit> = {
   KiB: {
-    name: {
-      singular: 'Kibibyte',
-      plural: 'Kibibytes',
-    },
+    description: 'Kibibyte',
     to_anchor: 1,
   },
   MiB: {
-    name: {
-      singular: 'Mebibyte',
-      plural: 'Mebibytes',
-    },
+    description: 'Mebibyte',
     to_anchor: 1024,
   },
   GiB: {
-    name: {
-      singular: 'Gibibyte',
-      plural: 'Gibibytes',
-    },
+    description: 'Gibibyte',
     to_anchor: 1.048576e6,
   },
   TiB: {
-    name: {
-      singular: 'Tebibyte',
-      plural: 'Tebibytes',
-    },
+    description: 'Tebibyte',
     to_anchor: 1.073741824e9,
   },
 };

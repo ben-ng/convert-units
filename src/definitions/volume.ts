@@ -36,240 +36,156 @@ export type VolumeImperialUnits =
 
 const metric: Record<VolumeMetricUnits, Unit> = {
   mm3: {
-    name: {
-      singular: 'Cubic Millimeter',
-      plural: 'Cubic Millimeters',
-    },
+    description: 'Cubic Millimeter',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   cm3: {
-    name: {
-      singular: 'Cubic Centimeter',
-      plural: 'Cubic Centimeters',
-    },
+    description: 'Cubic Centimeter',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   dm3: {
-    name: {
-      singular: 'Cubic Decimeter',
-      plural: 'Cubic Decimeters',
-    },
+    description: 'Cubic Decimeter',
     to_anchor: 1,
   },
   ml: {
-    name: {
-      singular: 'Millilitre',
-      plural: 'Millilitres',
-    },
+    description: 'Milliliter',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   cl: {
-    name: {
-      singular: 'Centilitre',
-      plural: 'Centilitres',
-    },
+    description: 'Centiliter',
     to_anchor: {
       numerator: 1,
       denominator: 100,
     },
   },
   dl: {
-    name: {
-      singular: 'Decilitre',
-      plural: 'Decilitres',
-    },
+    description: 'Deciliter',
     to_anchor: {
       numerator: 1,
       denominator: 10,
     },
   },
   l: {
-    name: {
-      singular: 'Litre',
-      plural: 'Litres',
-    },
+    description: 'Liter',
     to_anchor: 1,
   },
   kl: {
-    name: {
-      singular: 'Kilolitre',
-      plural: 'Kilolitres',
-    },
+    description: 'Kiloliter',
     to_anchor: 1e3,
   },
   Ml: {
-    name: {
-      singular: 'Megalitre',
-      plural: 'Megalitres',
-    },
+    description: 'Megaliter',
     to_anchor: 1e6,
   },
   Gl: {
-    name: {
-      singular: 'Gigalitre',
-      plural: 'Gigalitres',
-    },
+    description: 'Gigaliter',
     to_anchor: 1e9,
   },
   m3: {
-    name: {
-      singular: 'Cubic meter',
-      plural: 'Cubic meters',
-    },
+    description: 'Cubic meter',
     to_anchor: 1e3,
   },
   km3: {
-    name: {
-      singular: 'Cubic kilometer',
-      plural: 'Cubic kilometers',
-    },
+    description: 'Cubic kilometer',
     to_anchor: 1e12,
   },
 
   // Swedish units
   krm: {
-    name: {
-      singular: 'Kryddmått',
-      plural: 'Kryddmått',
-    },
+    description: 'Kryddmått',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   tsk: {
-    name: {
-      singular: 'Tesked',
-      plural: 'Teskedar',
-    },
+    description: 'Tesked',
     to_anchor: {
       numerator: 5,
       denominator: 1e3,
     },
   },
   msk: {
-    name: {
-      singular: 'Matsked',
-      plural: 'Matskedar',
-    },
+    description: 'Matsked',
     to_anchor: {
       numerator: 15,
       denominator: 1e3,
     },
   },
   kkp: {
-    name: {
-      singular: 'Kaffekopp',
-      plural: 'Kaffekoppar',
-    },
+    description: 'Kaffekopp',
     to_anchor: {
       numerator: 150,
       denominator: 1e3,
     },
   },
   glas: {
-    name: {
-      singular: 'Glas',
-      plural: 'Glas',
-    },
+    description: 'Glas',
     to_anchor: {
       numerator: 200,
       denominator: 1e3,
     },
   },
   kanna: {
-    name: {
-      singular: 'Kanna',
-      plural: 'Kannor',
-    },
+    description: 'Kanna',
     to_anchor: 2.617,
   },
 };
 
 const imperial: Record<VolumeImperialUnits, Unit> = {
   tsp: {
-    name: {
-      singular: 'Teaspoon',
-      plural: 'Teaspoons',
-    },
+    description: 'Teaspoon',
     to_anchor: {
       numerator: 1,
       denominator: 6,
     },
   },
   Tbs: {
-    name: {
-      singular: 'Tablespoon',
-      plural: 'Tablespoons',
-    },
+    description: 'Tablespoon',
     to_anchor: {
       numerator: 1,
       denominator: 2,
     },
   },
   in3: {
-    name: {
-      singular: 'Cubic inch',
-      plural: 'Cubic inches',
-    },
+    description: 'Cubic inch',
     to_anchor: 0.5541125541125541, // 1 / 1.8046875 (1 fl-oz = 231/128 in3)
   },
   'fl-oz': {
-    name: {
-      singular: 'Fluid Ounce',
-      plural: 'Fluid Ounces',
-    },
+    description: 'Fluid Ounce',
     to_anchor: 1,
   },
   cup: {
-    name: {
-      singular: 'Cup',
-      plural: 'Cups',
-    },
+    description: 'Cup',
     to_anchor: 8,
   },
   pnt: {
-    name: {
-      singular: 'Pint',
-      plural: 'Pints',
-    },
+    description: 'Pint',
     to_anchor: 16,
   },
   qt: {
-    name: {
-      singular: 'Quart',
-      plural: 'Quarts',
-    },
+    description: 'Quart',
     to_anchor: 32,
   },
   gal: {
-    name: {
-      singular: 'Gallon',
-      plural: 'Gallons',
-    },
+    description: 'Gallon',
     to_anchor: 128,
   },
   ft3: {
-    name: {
-      singular: 'Cubic foot',
-      plural: 'Cubic feet',
-    },
+    description: 'Cubic foot',
     to_anchor: 957.5064935064935, // 1728 in3
   },
   yd3: {
-    name: {
-      singular: 'Cubic yard',
-      plural: 'Cubic yards',
-    },
+    description: 'Cubic yard',
     to_anchor: 25852.675324675325, // 27 ft3
   },
 };

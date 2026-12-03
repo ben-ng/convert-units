@@ -8,116 +8,74 @@ export type AreaImperialUnits = 'in2' | 'yd2' | 'ft2' | 'ac' | 'mi2';
 
 const metric: Record<AreaMetricUnits, Unit> = {
   nm2: {
-    name: {
-      singular: 'Square Nanometer',
-      plural: 'Square Nanometers',
-    },
+    description: 'Square Nanometer',
     to_anchor: 1e-18,
   },
   μm2: {
-    name: {
-      singular: 'Square Micrometer',
-      plural: 'Square Micrometers',
-    },
+    description: 'Square Micrometer',
     to_anchor: 1e-12,
   },
   mm2: {
-    name: {
-      singular: 'Square Millimeter',
-      plural: 'Square Millimeters',
-    },
+    description: 'Square Millimeter',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   cm2: {
-    name: {
-      singular: 'Square Centimeter',
-      plural: 'Square Centimeters',
-    },
+    description: 'Square Centimeter',
     to_anchor: {
       numerator: 1,
       denominator: 1e4,
     },
   },
   dm2: {
-    name: {
-      singular: 'Square Decimeter',
-      plural: 'Square Decimeters',
-    },
+    description: 'Square Decimeter',
     to_anchor: {
       numerator: 1,
       denominator: 100,
     },
   },
   m2: {
-    name: {
-      singular: 'Square Meter',
-      plural: 'Square Meters',
-    },
+    description: 'Square Meter',
     to_anchor: 1,
   },
   a: {
-    name: {
-      singular: 'Are',
-      plural: 'Ares',
-    },
+    description: 'Are',
     to_anchor: 100,
   },
   ha: {
-    name: {
-      singular: 'Hectare',
-      plural: 'Hectares',
-    },
+    description: 'Hectare',
     to_anchor: 1e4,
   },
   km2: {
-    name: {
-      singular: 'Square Kilometer',
-      plural: 'Square Kilometers',
-    },
+    description: 'Square Kilometer',
     to_anchor: 1e6,
   },
 };
 
 const imperial: Record<AreaImperialUnits, Unit> = {
   in2: {
-    name: {
-      singular: 'Square Inch',
-      plural: 'Square Inches',
-    },
+    description: 'Square Inch',
     to_anchor: {
       numerator: 1,
       denominator: 144,
     },
   },
   yd2: {
-    name: {
-      singular: 'Square Yard',
-      plural: 'Square Yards',
-    },
+    description: 'Square Yard',
     to_anchor: 9,
   },
   ft2: {
-    name: {
-      singular: 'Square Foot',
-      plural: 'Square Feet',
-    },
+    description: 'Square Foot',
     to_anchor: 1,
   },
   ac: {
-    name: {
-      singular: 'Acre',
-      plural: 'Acres',
-    },
+    description: 'Acre',
     to_anchor: 43560,
   },
   mi2: {
-    name: {
-      singular: 'Square Mile',
-      plural: 'Square Miles',
-    },
+    description: 'Square Mile',
     to_anchor: 27878400,
   },
 };

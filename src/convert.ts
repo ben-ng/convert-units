@@ -20,10 +20,11 @@ function isFraction(value: unknown): value is Fraction {
 }
 
 export interface Unit {
-  name: {
-    singular: string;
-    plural: string;
-  };
+  /**
+   * Developer-facing description of the unit, e.g. `'US Survey Foot'` for
+   * `ft-us`. Not localized and not intended for display to end users.
+   */
+  description?: string;
   to_anchor: number | string | Fraction;
   anchor_shift?: number | string | Fraction;
 }
@@ -43,8 +44,7 @@ export interface UnitDescription {
   abbr: string;
   measure: string;
   system: string;
-  singular: string;
-  plural: string;
+  description: string | undefined;
 }
 
 type TransformFunc = <T>(value: T, cls: Wrapper<T>) => T;
@@ -61,8 +61,6 @@ export interface Measure<TSystems extends string, TUnits extends string> {
 export interface BestResult<TUnits extends string, TValue> {
   val: TValue;
   unit: TUnits;
-  singular: string;
-  plural: string;
 }
 
 export type UnitCache<TMeasures, TSystems, TUnits> = Map<
@@ -297,19 +295,14 @@ export class Converter<
       const anchor =
         system === this.origin.system ? null : this.anchorUnitOf(system);
       if (anchor != null) {
-        const unit = this.describe(anchor);
         return {
           val: this.to(anchor),
           unit: anchor,
-          singular: unit.singular,
-          plural: unit.plural,
         };
       }
       return {
         val: this.val,
         unit: this.origin.abbr,
-        singular: this.origin.unit.name.singular,
-        plural: this.origin.unit.name.plural,
       };
     }
 
@@ -323,8 +316,6 @@ export class Converter<
         const candidate = {
           val: this.to(possibility),
           unit: possibility,
-          singular: unit.singular,
-          plural: unit.plural,
         };
         best = this.pickBest(candidate, best, cutOffNumber, isNegative);
       }
@@ -334,8 +325,6 @@ export class Converter<
       return {
         val: this.val,
         unit: this.origin.abbr,
-        singular: this.origin.unit.name.singular,
-        plural: this.origin.unit.name.plural,
       };
     }
 
@@ -448,8 +437,7 @@ export class Converter<
       abbr: unit.abbr,
       measure: unit.measure,
       system: unit.system,
-      singular: unit.unit.name.singular,
-      plural: unit.unit.name.plural,
+      description: unit.unit.description,
     };
   }
 

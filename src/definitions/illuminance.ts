@@ -8,20 +8,14 @@ export type IlluminanceImperialUnits = 'ft-cd';
 
 const metric: Record<IlluminanceMetricUnits, Unit> = {
   lx: {
-    name: {
-      singular: 'Lux',
-      plural: 'Lux',
-    },
+    description: 'Lux',
     to_anchor: 1,
   },
 };
 
 const imperial: Record<IlluminanceImperialUnits, Unit> = {
   'ft-cd': {
-    name: {
-      singular: 'Foot-candle',
-      plural: 'Foot-candles',
-    },
+    description: 'Foot-candle',
     to_anchor: 1,
   },
 };
