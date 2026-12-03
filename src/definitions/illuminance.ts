@@ -34,15 +34,15 @@ const measure: Measure<IlluminanceSystems, IlluminanceUnits> = {
   anchors: {
     metric: {
       imperial: {
-        ratio: {
-          numerator: 1,
-          denominator: 10.76391,
-        },
+        ratio: 0.09290304, // 1 lx = 1 lm/m2 = 0.09290304 lm/ft2
       },
     },
     imperial: {
       metric: {
-        ratio: 10.76391,
+        ratio: {
+          numerator: 1,
+          denominator: 0.09290304,
+        },
       },
     },
   },

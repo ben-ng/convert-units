@@ -56,7 +56,10 @@ const imperial: Record<PowerImperialUnits, Unit> = {
       singular: 'British thermal unit per second',
       plural: 'British thermal units per second',
     },
-    to_anchor: 778.16937,
+    to_anchor: {
+      numerator: 1055.05585262, // 1 Btu (IT) in J
+      denominator: 1.3558179483314003, // 1 ft-lb in J
+    },
   },
   'ft-lb/s': {
     name: {
@@ -82,15 +85,15 @@ const measure: Measure<PowerSystems, PowerUnits> = {
   anchors: {
     metric: {
       imperial: {
-        ratio: 0.737562149,
+        ratio: {
+          numerator: 1,
+          denominator: 1.3558179483314003,
+        },
       },
     },
     imperial: {
       metric: {
-        ratio: {
-          numerator: 1,
-          denominator: 0.737562149,
-        },
+        ratio: 1.3558179483314003, // 4.4482216152605 N × 0.3048 m
       },
     },
   },

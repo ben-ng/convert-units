@@ -136,3 +136,16 @@ test('kg/s to kg/min', () => {
   });
   expect(convert(1).from('kg/s').to('kg/min')).toBe(60);
 });
+
+test('metric and imperial mass flow rates use the exact pound of 0.45359237 kg', () => {
+  const convert = configureMeasurements<
+    'massFlowRate',
+    MassFlowRateSystems,
+    MassFlowRateUnits
+  >({
+    massFlowRate,
+  });
+  expect(convert(1).from('lb/s').to('kg/s')).toBeCloseTo(0.45359237, 12);
+  expect(convert(1000).from('lb/h').to('kg/h')).toBeCloseTo(453.59237, 9);
+  expect(convert(0.45359237).from('kg/s').to('lb/s')).toBeCloseTo(1, 12);
+});
