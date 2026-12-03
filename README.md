@@ -75,7 +75,7 @@ To convert a unit to another unit within the same measure with the smallest valu
 
 ```js
 convert(12000).from('mm').toBest();
-// { val: 12, unit: 'm' }
+// { val: 12, unit: 'm', description: 'Meter' }
 ```
 
 > Note: The `toBest` method is *subjective* and **does not work for all measures**.
@@ -84,31 +84,31 @@ If a *better* value is not found, then from unit is returned. This is also the c
 
 ```js
 convert(1).from('mm').toBest();
-// { val: 1, unit: 'mm' }
+// { val: 1, unit: 'mm', description: 'Millimeter' }
 
 convert(0).from('mm').toBest();
-// { val: 0, unit: 'mm' }
+// { val: 0, unit: 'mm', description: 'Millimeter' }
 ```
 
 Exclude units to get different results:
 
 ```js
 convert(12000).from('mm').toBest({ exclude: ['m'] });
-// { val: 120, unit: 'dm' } (the smallest unit excluding meters)
+// { val: 120, unit: 'dm', description: 'Decimeter' } (the smallest unit excluding meters)
 ```
 
 The best is always the smallest number above `1`. If the value is a negative number, the best is always the largest number below `-1`. The cut off number of either `1` or `-1` can be changed to get different results:
 
 ```js
 convert(900).from('mm').toBest({ cutOffNumber: 10 });
-// { val: 90, unit: 'cm' } (the smallest unit with a value equal to or above 10)
+// { val: 90, unit: 'cm', description: 'Centimeter' } (the smallest unit with a value equal to or above 10)
 
 convert(1000).from('mm').toBest({ cutOffNumber: 10 });
-// { val: 10, unit: 'dm' } (the smallest unit with a value equal to or above 10)
+// { val: 10, unit: 'dm', description: 'Decimeter' } (the smallest unit with a value equal to or above 10)
 
 // by default the system of the origin is used, the `system` option overwrites this behaviour
 convert(254).from('mm').toBest({ system: 'imperial' }); // ('mm' is metric)
-// { val: 10, unit: 'in' }            // ('in' is imperial)
+// { val: 10, unit: 'in', description: 'Inch' }            // ('in' is imperial)
 ```
 
 List all available measures:
@@ -196,7 +196,7 @@ convert().list('mass');
 Unit descriptions
 -----------------
 
-Every packaged unit has a `description`, returned by `describe()` and `list()`. It's a developer-facing aid that explains what a key means, which helps with keys that aren't obvious:
+Every packaged unit has a `description`, returned by `describe()`, `list()` and `toBest()`. It's a developer-facing aid that explains what a key means, which helps with keys that aren't obvious:
 
 ```js
 convert().describe('ft-us').description;  // 'US Survey Foot'
@@ -209,7 +209,7 @@ Descriptions are not intended for display to end users:
 - They are not localized. They are English, singular, and use one spelling throughout the library ("meter", "liter"). Programming languages and their APIs mostly use US spelling already (`color`, `initialize`, and `Intl`'s own unit identifiers `meter` and `liter`), so this developer-facing field follows the same convention.
 - Pull requests that change their spelling won't be accepted. Both "metre" and "meter" are official spellings, and picking a label for your users is your app's job (see below).
 
-Unit keys (`'m'`, `'ft-us'`, `'kg'`, ...) are the stable identifiers. `toBest()` returns only `{ val, unit }`. Custom units may omit `description`; `describe()` then returns `description: undefined`.
+Unit keys (`'m'`, `'ft-us'`, `'kg'`, ...) are the stable identifiers. `describe()`, `list()` and `toBest()` all include `description`. Custom units may omit it, in which case it is `undefined`.
 
 Displaying unit names
 ---------------------
@@ -252,7 +252,7 @@ function formatUnit(value, unit, locale) {
   }).format(value);
 }
 
-const best = convert(12000).from('mm').toBest(); // { val: 12, unit: 'm' }
+const best = convert(12000).from('mm').toBest(); // { val: 12, unit: 'm', description: 'Meter' }
 
 formatUnit(best.val, best.unit, 'en-US');  // '12 meters'
 formatUnit(best.val, best.unit, 'en-GB');  // '12 metres'

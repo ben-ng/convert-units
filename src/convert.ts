@@ -61,6 +61,7 @@ export interface Measure<TSystems extends string, TUnits extends string> {
 export interface BestResult<TUnits extends string, TValue> {
   val: TValue;
   unit: TUnits;
+  description: string | undefined;
 }
 
 export type UnitCache<TMeasures, TSystems, TUnits> = Map<
@@ -298,11 +299,13 @@ export class Converter<
         return {
           val: this.to(anchor),
           unit: anchor,
+          description: this.describe(anchor).description,
         };
       }
       return {
         val: this.val,
         unit: this.origin.abbr,
+        description: this.origin.unit.description,
       };
     }
 
@@ -316,6 +319,7 @@ export class Converter<
         const candidate = {
           val: this.to(possibility),
           unit: possibility,
+          description: unit.description,
         };
         best = this.pickBest(candidate, best, cutOffNumber, isNegative);
       }
@@ -325,6 +329,7 @@ export class Converter<
       return {
         val: this.val,
         unit: this.origin.abbr,
+        description: this.origin.unit.description,
       };
     }
 

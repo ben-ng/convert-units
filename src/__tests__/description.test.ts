@@ -1,5 +1,6 @@
 import { expectTypeOf } from 'expect-type';
 import configureMeasurements, {
+  type BestResult,
   type Measure,
   type Unit,
   type UnitDescription,
@@ -65,11 +66,13 @@ test('description is typed as string | undefined', () => {
   expectTypeOf<Unit['description']>().toEqualTypeOf<string | undefined>();
 });
 
-test('toBest does not return the description', () => {
+test('toBest returns the description of the best unit', () => {
   const best = convertAll(12000).from('mm').toBest();
 
-  expect(best).toEqual({ val: 12, unit: 'm' });
-  expect(Object.keys(best ?? {}).sort()).toEqual(['unit', 'val']);
+  expect(best).toStrictEqual({ val: 12, unit: 'm', description: 'Meter' });
+  expectTypeOf<
+    BestResult<AllMeasuresUnits, number>['description']
+  >().toEqualTypeOf<string | undefined>();
 });
 
 describe('custom units', () => {
@@ -88,7 +91,24 @@ describe('custom units', () => {
 
   test('units without a description convert normally', () => {
     expect(convert(5).from('ah').to('al')).toBe(500);
-    expect(convert(30).from('al').toBest()).toEqual({ val: 3, unit: 'a' });
+    expect(convert(30).from('al').toBest()).toStrictEqual({
+      val: 3,
+      unit: 'a',
+      description: undefined,
+    });
+  });
+
+  test('toBest returns the description of a custom unit, or undefined', () => {
+    expect(convert(300).from('al').toBest()).toStrictEqual({
+      val: 3,
+      unit: 'ah',
+      description: 'ten a',
+    });
+    expect(convert(0.5).from('al').toBest()).toStrictEqual({
+      val: 0.5,
+      unit: 'al',
+      description: undefined,
+    });
   });
 
   test('describe returns undefined when a unit has no description', () => {
