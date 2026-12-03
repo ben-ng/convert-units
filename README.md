@@ -196,7 +196,7 @@ convert().list('mass');
 Unit descriptions
 -----------------
 
-Every packaged unit has a `description`, returned by `describe()`, `list()` and `toBest()`. It's a developer-facing aid that explains what a key means, which helps with keys that aren't obvious:
+Every unit has a `description`, returned by `describe()`, `list()` and `toBest()`. It's a developer-facing aid that explains what a key means, which helps with keys that aren't obvious:
 
 ```js
 convert().describe('ft-us').description;  // 'US Survey Foot'
@@ -209,7 +209,7 @@ Descriptions are not intended for display to end users:
 - They are not localized. They are English, singular, and use one spelling throughout the library ("meter", "liter"). Programming languages and their APIs mostly use US spelling already (`color`, `initialize`, and `Intl`'s own unit identifiers `meter` and `liter`), so this developer-facing field follows the same convention.
 - Pull requests that change their spelling won't be accepted. Both "metre" and "meter" are official spellings, and picking a label for your users is your app's job (see below).
 
-Unit keys (`'m'`, `'ft-us'`, `'kg'`, ...) are the stable identifiers. `describe()`, `list()` and `toBest()` all include `description`. Custom units may omit it, in which case it is `undefined`.
+Unit keys (`'m'`, `'ft-us'`, `'kg'`, ...) are the stable identifiers. `describe()`, `list()` and `toBest()` all include `description`. Custom units must set it too.
 
 Displaying unit names
 ---------------------
@@ -297,7 +297,7 @@ const measure = {
 ```
 </details>
 
-Now the measure is ready to define some units. The first unit that needs to be defined for each system is the base unit. The base unit is like all other units except that it's the unit used to convert between systems and every other unit in the system will be configured to convert directly to it. Below is an example of a base unit for the `A` system.
+Now the measure is ready to define some units. The first unit that needs to be defined for each system is the base unit. The base unit is like all other units except that it's the unit used to convert between systems and every other unit in the system will be configured to convert directly to it. Every unit needs a `description`: a short, developer-facing note on what the key means (see [Unit descriptions](#unit-descriptions)). Below is an example of a base unit for the `A` system.
 
 <details>
 <summary>Code example:</summary>
@@ -308,6 +308,7 @@ const measure = {
     systems: {
       A: {
         a: {  // the unit key (commonly an abbreviation), used to identify the unit
+          description: 'base unit of system A',  // a short note for developers
         }
       },
       // ignoring C & B for now
@@ -328,8 +329,8 @@ const measure = {
     systems: {
       A: {
         a: {
+          description: 'base unit of system A',
           to_anchor: 1,
-          description: 'base unit of system A',  // optional, for developers
         }
       },
       // ignoring C & B for now
@@ -338,8 +339,6 @@ const measure = {
 };
 ```
 </details>
-
-Units can also have an optional `description`, a short developer-facing note on what the key means (see [Unit descriptions](#unit-descriptions)). The rest of the examples leave it out.
 
 Adding a second measure to the `A` measure looks exactly the same as the `a` unit except the `to_anchor` value will be different. If the unit is supposed to be larger than the base then the `to_anchor` value needs to be greater than `1`. For example, the new unit `ah` should be a factor of 10 larger than the base. This would mean that `1 ah` equals `10 a`. To make sure this assumption is correct multiply the `to_anchor` by the unit, `5 ah * 10 = 50 a`.
 
@@ -352,9 +351,11 @@ const measure = {
     systems: {
       A: {
         ah: {  // new unit, ah
+          description: 'ten a',
           to_anchor: 1e1,  // = 10 ^ 1 = 10
         },
         a: {
+          description: 'base unit of system A',
           to_anchor: 1,
         }
       },
@@ -376,12 +377,15 @@ const measure = {
     systems: {
       A: {
         ah: {  // new unit, ah
+          description: 'ten a',
           to_anchor: 1e1,  // = 10 ^ 1 = 10
         },
         a: {
+          description: 'base unit of system A',
           to_anchor: 1,
         }
         al: {  // new unit, al
+          description: 'tenth of an a',
           to_anchor: 1e-1,  // = 10 ^ -1 = 0.1
         },
       },
@@ -403,12 +407,15 @@ const measure = {
     systems: {
       A: {
         ah: {  // new unit, ah
+          description: 'ten a',
           to_anchor: 1e1,  // = 10 ^ 1 = 10
         },
         a: {
+          description: 'base unit of system A',
           to_anchor: 1,
         }
         al: {  // new unit, al
+          description: 'tenth of an a',
           to_anchor: 1e-1,  // = 10 ^ -1 = 0.1
           anchor_shift: 5,
         },
@@ -431,34 +438,43 @@ const measure = {
     systems: {
       A: {
         ah: {
+          description: 'ten a',
           to_anchor: 1e1,
         },
         a: {
+          description: 'base unit of system A',
           to_anchor: 1,
         },
         al: {
+          description: 'tenth of an a',
           to_anchor: 1e-1,
         },
       },
       B: {
         bh: {
+          description: 'ten b',
           to_anchor: 1e1,
         },
         b: {
+          description: 'base unit of system B',
           to_anchor: 1,
         },
         bl: {
+          description: 'tenth of a b',
           to_anchor: 1e-1,
         },
       },
       C: {
         ch: {
+          description: 'ten c',
           to_anchor: 1e1,
         },
         c: {
+          description: 'base unit of system C',
           to_anchor: 1,
         },
         cl: {
+          description: 'tenth of a c',
           to_anchor: 1e-1,
         },
       },
@@ -595,37 +611,46 @@ const measure = {
     systems: {
       A: {
         ah: {
+          description: 'ten a',
           to_anchor: 1e1,
         },
         a: {
+          description: 'base unit of system A',
           // to_anchor: The factor used to reach the base unit
           // The base unit should have a to_anchor value of 1
           // Eg. 1 a -> al = 1a * 1e-1 (to_anchor of al) = 10 al
           to_anchor: 1,
         },
         al: {
+          description: 'tenth of an a',
           to_anchor: 1e-1,
         },
       },
       B: {
         bh: {
+          description: 'ten b',
           to_anchor: 1e1,
         },
         b: {
+          description: 'base unit of system B',
           to_anchor: 1,
         },
         bl: {
+          description: 'tenth of a b',
           to_anchor: 1e-1,
         },
       },
       C: {
         ch: {
+          description: 'ten c',
           to_anchor: 1e1,
         },
         c: {
+          description: 'base unit of system C',
           to_anchor: 1,
         },
         cl: {
+          description: 'tenth of a c',
           to_anchor: 1e-1,
         },
       },
@@ -714,6 +739,7 @@ const extendedLength: Measure<LengthSystems, NewLengthUnits> = {
     metric: {
       ...length.systems.metric,
       px: {
+        description: 'CSS pixel at 96 DPI',
         to_anchor: 0.0254 / DPI,
       },
     },

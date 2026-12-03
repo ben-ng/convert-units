@@ -278,12 +278,15 @@ test('Make sure that the first unit tested cannot become the best value if it is
       systems: {
         test: {
           a: {
+            description: 'test unit a',
             to_anchor: 1,
           },
           al: {
+            description: 'test unit al',
             to_anchor: 1 / 1000,
           },
           axl: {
+            description: 'test unit axl',
             to_anchor: 1 / 1000000,
           },
         },
@@ -294,6 +297,7 @@ test('Make sure that the first unit tested cannot become the best value if it is
     expected = {
       val: 10,
       unit: 'al',
+      description: 'test unit al',
     };
   expect(actual).toEqual(expected);
 });
@@ -336,6 +340,6 @@ test("toBest method's return type should equal the desired return type", () => {
   expectTypeOf<toBestMethod>().returns.toEqualTypeOf<{
     val: ValType;
     unit: LengthUnits;
-    description: string | undefined;
+    description: string;
   } | null>();
 });

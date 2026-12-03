@@ -24,7 +24,7 @@ export interface Unit {
    * Developer-facing description of the unit, e.g. `'US Survey Foot'` for
    * `ft-us`. Not localized and not intended for display to end users.
    */
-  description?: string;
+  description: string;
   to_anchor: number | string | Fraction;
   anchor_shift?: number | string | Fraction;
 }
@@ -44,7 +44,7 @@ export interface UnitDescription {
   abbr: string;
   measure: string;
   system: string;
-  description: string | undefined;
+  description: string;
 }
 
 type TransformFunc = <T>(value: T, cls: Wrapper<T>) => T;
@@ -61,7 +61,7 @@ export interface Measure<TSystems extends string, TUnits extends string> {
 export interface BestResult<TUnits extends string, TValue> {
   val: TValue;
   unit: TUnits;
-  description: string | undefined;
+  description: string;
 }
 
 export type UnitCache<TMeasures, TSystems, TUnits> = Map<
