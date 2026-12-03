@@ -37,7 +37,7 @@ test('mg/L to g/L', () => {
   expect(convert(1000).from('mg/L').to('g/L')).toBe(1);
 });
 
-test('µg/L to mg/L', () => {
+test('μg/L to mg/L', () => {
   const convert = configureMeasurements<
     'massConcentration',
     MassConcentrationSystems,
@@ -45,10 +45,10 @@ test('µg/L to mg/L', () => {
   >({
     massConcentration,
   });
-  expect(convert(1).from('µg/L').to('mg/L')).toBe(0.001);
+  expect(convert(1).from('μg/L').to('mg/L')).toBe(0.001);
 });
 
-test('mg/L to µg/L', () => {
+test('mg/L to μg/L', () => {
   const convert = configureMeasurements<
     'massConcentration',
     MassConcentrationSystems,
@@ -56,7 +56,7 @@ test('mg/L to µg/L', () => {
   >({
     massConcentration,
   });
-  expect(convert(1).from('mg/L').to('µg/L')).toBe(1000);
+  expect(convert(1).from('mg/L').to('μg/L')).toBe(1000);
 });
 
 test('kg/m3 to mg/L', () => {
@@ -125,7 +125,7 @@ test('mg/L to mg/mL', () => {
   expect(convert(1000).from('mg/L').to('mg/mL')).toBe(1);
 });
 
-test('g/L to µg/L', () => {
+test('g/L to μg/L', () => {
   const convert = configureMeasurements<
     'massConcentration',
     MassConcentrationSystems,
@@ -133,7 +133,7 @@ test('g/L to µg/L', () => {
   >({
     massConcentration,
   });
-  expect(convert(1).from('g/L').to('µg/L')).toBe(1000000);
+  expect(convert(1).from('g/L').to('μg/L')).toBe(1000000);
 });
 
 test('kg/m3 to g/L', () => {

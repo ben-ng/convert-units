@@ -34,7 +34,7 @@ const measure: Measure<AciditySystems, AcidityUnits> = {
   anchors: {
     pH: {
       pOH: {
-        // pH to pOH: pOH = 14 - pH
+        // pH to pOH: pOH = 14 - pH (only holds at 25 °C, where pKw = 14)
         transform: function (value, cls) {
           return cls.sub(14, value);
         },
@@ -42,7 +42,7 @@ const measure: Measure<AciditySystems, AcidityUnits> = {
     },
     pOH: {
       pH: {
-        // pOH to pH: pH = 14 - pOH
+        // pOH to pH: pH = 14 - pOH (only holds at 25 °C, where pKw = 14)
         transform: function (value, cls) {
           return cls.sub(14, value);
         },

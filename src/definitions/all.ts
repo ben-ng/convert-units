@@ -72,6 +72,7 @@ export type AllMeasuresSystems =
   | CurrentSystems
   | DigitalSystems
   | EachSystems
+  | ElectricalConductivitySystems
   | EnergySystems
   | ForceSystems
   | FrequencySystems
@@ -93,8 +94,7 @@ export type AllMeasuresSystems =
   | TimeSystems
   | VoltageSystems
   | VolumeSystems
-  | VolumeFlowRateSystems
-  | ElectricalConductivitySystems;
+  | VolumeFlowRateSystems;
 
 export type AllMeasuresUnits =
   | AccelerationUnits
@@ -106,6 +106,7 @@ export type AllMeasuresUnits =
   | CurrentUnits
   | DigitalUnits
   | EachUnits
+  | ElectricalConductivityUnits
   | EnergyUnits
   | ForceUnits
   | FrequencyUnits
@@ -127,8 +128,7 @@ export type AllMeasuresUnits =
   | TimeUnits
   | VoltageUnits
   | VolumeUnits
-  | VolumeFlowRateUnits
-  | ElectricalConductivityUnits;
+  | VolumeFlowRateUnits;
 
 export type AllMeasures =
   | 'acceleration'
@@ -140,6 +140,7 @@ export type AllMeasures =
   | 'current'
   | 'digital'
   | 'each'
+  | 'electricalConductivity'
   | 'energy'
   | 'force'
   | 'frequency'
@@ -161,8 +162,7 @@ export type AllMeasures =
   | 'time'
   | 'voltage'
   | 'volume'
-  | 'volumeFlowRate'
-  | 'electricalConductivity';
+  | 'volumeFlowRate';
 
 const allMeasures: Record<
   AllMeasures,
@@ -177,6 +177,7 @@ const allMeasures: Record<
   current,
   digital,
   each,
+  electricalConductivity,
   energy,
   force,
   frequency,
@@ -199,7 +200,6 @@ const allMeasures: Record<
   voltage,
   volume,
   volumeFlowRate,
-  electricalConductivity,
 };
 
 export default allMeasures;

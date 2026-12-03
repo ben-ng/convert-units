@@ -188,7 +188,7 @@ test('mass concentration possibilities', () => {
     massConcentration,
   });
   const actual = convert().possibilities('massConcentration'),
-    expected = ['mg/L', 'g/L', 'µg/L', 'kg/m3', 'g/mL', 'mg/mL'];
+    expected = ['mg/L', 'g/L', 'μg/L', 'kg/m3', 'g/mL', 'mg/mL'];
   expect(actual.sort()).toEqual(expected.sort());
 });
 
@@ -938,7 +938,7 @@ test('all possibilities', () => {
       'yd3/min',
       'yd3/s',
       'year',
-      'µg/L',
+      'μg/L',
       'μm',
       'μm2',
       'μC',

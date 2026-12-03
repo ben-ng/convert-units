@@ -6,7 +6,7 @@ export type MassConcentrationSystems = 'SI';
 export type MassConcentrationSIUnits =
   | 'mg/L'
   | 'g/L'
-  | 'µg/L'
+  | 'μg/L'
   | 'kg/m3'
   | 'g/mL'
   | 'mg/mL';
@@ -26,12 +26,12 @@ const SI: Record<MassConcentrationSIUnits, Unit> = {
     },
     to_anchor: 1000, // 1 g/L = 1000 mg/L
   },
-  'µg/L': {
+  'μg/L': {
     name: {
       singular: 'Microgram per litre',
       plural: 'Micrograms per litre',
     },
-    to_anchor: 0.001, // 1 µg/L = 0.001 mg/L
+    to_anchor: 0.001, // 1 μg/L = 0.001 mg/L
   },
   'kg/m3': {
     name: {

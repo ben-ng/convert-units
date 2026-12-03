@@ -1266,7 +1266,7 @@ Packaged Units
 <summary>Mass Concentration</summary>
 * mg/L
 * g/L
-* µg/L
+* μg/L
 * kg/m3
 * g/mL
 * mg/mL
