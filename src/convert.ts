@@ -260,6 +260,14 @@ export class Converter<
   /**
    * Converts the unit to the best available unit.
    *
+   * Conversions where the resulting scalar is at least the `cutOffNumber` are
+   * preferred, and among those conversions, the one with the smallest scalar
+   * is considered best. If there are no conversions where the scalar is at
+   * least the `cutOffNumber`, then the one with the largest scalar is best.
+   * That is, we try to find a conversion with the scalar close to the
+   * `cutOffNumber`, with a preference for being on the high side if at all
+   * possible.
+   *
    * @throws OperationOrderError
    */
   toBest(options?: {
@@ -282,40 +290,43 @@ export class Converter<
       system = options.system ?? this.origin.system;
     }
 
+    // Zero is zero in every unit, so there is no "best" unit to pick. Keep the
+    // input unit, unless another system was requested; then use that system's
+    // anchor unit so the requested system is still respected.
+    if (this.cls.lte(this.val, 0) && this.cls.gte(this.val, 0)) {
+      const anchor =
+        system === this.origin.system ? null : this.anchorUnitOf(system);
+      if (anchor != null) {
+        const unit = this.describe(anchor);
+        return {
+          val: this.to(anchor),
+          unit: anchor,
+          singular: unit.singular,
+          plural: unit.plural,
+        };
+      }
+      return {
+        val: this.val,
+        unit: this.origin.abbr,
+        singular: this.origin.unit.name.singular,
+        plural: this.origin.unit.name.plural,
+      };
+    }
+
     let best: BestResult<TUnits, TValue> | null = null;
-    /**
-      Looks through every possibility for the 'best' available unit.
-      i.e. Where the value has the fewest numbers before the decimal point,
-      but is still higher than 1.
-    */
+
     for (const possibility of this.possibilities()) {
       const unit = this.describe(possibility);
       const isIncluded = exclude.indexOf(possibility) === -1;
 
       if (isIncluded && unit.system === system) {
-        const result = this.to(possibility);
-        if (
-          isNegative
-            ? this.cls.gt(result, cutOffNumber)
-            : this.cls.lt(result, cutOffNumber)
-        ) {
-          continue;
-        }
-        if (
-          best === null ||
-          (isNegative
-            ? this.cls.lte(result, cutOffNumber) &&
-              this.cls.gt(result, best.val)
-            : this.cls.gte(result, cutOffNumber) &&
-              this.cls.lt(result, best.val))
-        ) {
-          best = {
-            val: result,
-            unit: possibility,
-            singular: unit.singular,
-            plural: unit.plural,
-          };
-        }
+        const candidate = {
+          val: this.to(possibility),
+          unit: possibility,
+          singular: unit.singular,
+          plural: unit.plural,
+        };
+        best = this.pickBest(candidate, best, cutOffNumber, isNegative);
       }
     }
 
@@ -329,6 +340,81 @@ export class Converter<
     }
 
     return best;
+  }
+
+  /**
+   * Returns the anchor unit (`to_anchor` of 1, no `anchor_shift`) of the given
+   * system in the origin's measure, or `null` if the system has none.
+   */
+  private anchorUnitOf(system: TSystems | (string & {})): TUnits | null {
+    if (this.origin == null) return null;
+
+    const units = this.measureData[this.origin.measure].systems[
+      system as TSystems
+    ] as Partial<Record<TUnits, Unit>> | undefined;
+    if (units == null) return null;
+
+    for (const [abbr, unit] of Object.entries(units) as [TUnits, Unit][]) {
+      const toAnchor = this.convertFraction(unit.to_anchor);
+      const shift =
+        unit.anchor_shift == null
+          ? this.cls.create(0)
+          : this.convertFraction(unit.anchor_shift);
+      if (
+        this.cls.lte(toAnchor, 1) &&
+        this.cls.gte(toAnchor, 1) &&
+        this.cls.lte(shift, 0) &&
+        this.cls.gte(shift, 0)
+      ) {
+        return abbr;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Returns whichever of `candidate` and `best` is the better `toBest` result,
+   * or `candidate` if there is no `best` yet.
+   *
+   * "Better" means closest to the cut-off, preferring not to fall short of it:
+   * a result that meets the cut-off always beats one that doesn't, and
+   * otherwise the result closer to the cut-off wins.
+   */
+  private pickBest(
+    candidate: BestResult<TUnits, TValue>,
+    best: BestResult<TUnits, TValue> | null,
+    cutOffNumber: number,
+    isNegative: boolean
+  ): BestResult<TUnits, TValue> {
+    if (best === null) {
+      return candidate;
+    }
+
+    const candidateMeetsCutOff = isNegative
+      ? this.cls.lte(candidate.val, cutOffNumber)
+      : this.cls.gte(candidate.val, cutOffNumber);
+    const bestMeetsCutOff = isNegative
+      ? this.cls.lte(best.val, cutOffNumber)
+      : this.cls.gte(best.val, cutOffNumber);
+
+    if (candidateMeetsCutOff !== bestMeetsCutOff) {
+      return candidateMeetsCutOff ? candidate : best;
+    }
+
+    // Both are on the same side of the cut-off, so keep whichever is closer:
+    // the smaller one if both meet it, the larger one if neither does
+    // (mirrored for negative values).
+    let candidateIsCloser: boolean;
+    if (candidateMeetsCutOff) {
+      candidateIsCloser = isNegative
+        ? this.cls.gt(candidate.val, best.val)
+        : this.cls.lt(candidate.val, best.val);
+    } else {
+      candidateIsCloser = isNegative
+        ? this.cls.lt(candidate.val, best.val)
+        : this.cls.gt(candidate.val, best.val);
+    }
+    return candidateIsCloser ? candidate : best;
   }
 
   /**

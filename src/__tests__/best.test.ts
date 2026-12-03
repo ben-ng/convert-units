@@ -165,6 +165,50 @@ test('post-cut off number', () => {
   expect(actual).toEqual(expected);
 });
 
+test('when no conversion meets the cut-off', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(0.5e-3).from('μm').toBest({ cutOffNumber: 1 }),
+    expected = {
+      val: 0.5,
+      unit: 'nm',
+      singular: 'Nanometer',
+      plural: 'Nanometers',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('when no conversion meets the cut-off, cross-system', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(1e-8)
+      .from('in')
+      .toBest({ cutOffNumber: 1, system: 'metric' }),
+    expected = {
+      val: 0.254,
+      unit: 'nm',
+      singular: 'Nanometer',
+      plural: 'Nanometers',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('when no conversion meets the cut-off, negative', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(-0.5e-3).from('μm').toBest({ cutOffNumber: -1 }),
+    expected = {
+      val: -0.5,
+      unit: 'nm',
+      singular: 'Nanometer',
+      plural: 'Nanometers',
+    };
+  expect(actual).toEqual(expected);
+});
+
 test('return the original value/unit if all possible units are excluded', () => {
   const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
     length,
@@ -195,6 +239,48 @@ test('return the original value/unit the convert value is zero', () => {
       unit: 'km',
       singular: 'Kilometer',
       plural: 'Kilometers',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('zero stays in its input unit', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(0).from('m').toBest(),
+    expected = {
+      val: 0,
+      unit: 'm',
+      singular: 'Meter',
+      plural: 'Meters',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('negative zero is treated as zero', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(-0).from('cm').toBest(),
+    expected = {
+      val: 0,
+      unit: 'cm',
+      singular: 'Centimeter',
+      plural: 'Centimeters',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('zero uses the anchor unit of a requested system', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(0).from('in').toBest({ system: 'metric' }),
+    expected = {
+      val: 0,
+      unit: 'm',
+      singular: 'Meter',
+      plural: 'Meters',
     };
   expect(actual).toEqual(expected);
 });
