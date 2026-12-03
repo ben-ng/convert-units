@@ -292,38 +292,6 @@ export class Converter<
 
     let best: BestResult<TUnits, TValue> | null = null;
 
-    const meetsCutOff = (result: BestResult<TUnits, TValue>): boolean =>
-      isNegative
-        ? this.cls.lte(result.val, cutOffNumber)
-        : this.cls.gte(result.val, cutOffNumber);
-
-    // Any result that meets the cutoff is better than any result that doesn't.
-    // Among candidates that meet the cutoff, smaller results (closer to the
-    // cutoff) are better. Among candidates that fail the cutoff, larger
-    // results (again, closer to the cutoff) are better.
-    const isBetter = (
-      candidate: BestResult<TUnits, TValue>,
-      best: BestResult<TUnits, TValue>
-    ): boolean => {
-      const candidateMeetsCutOff = meetsCutOff(candidate);
-      const bestMeetsCutOff = meetsCutOff(best);
-      if (candidateMeetsCutOff && !bestMeetsCutOff) {
-        return true;
-      }
-      if (bestMeetsCutOff && !candidateMeetsCutOff) {
-        return false;
-      }
-      if (candidateMeetsCutOff) {
-        return isNegative
-          ? this.cls.gt(candidate.val, best.val)
-          : this.cls.lt(candidate.val, best.val);
-      } else {
-        return isNegative
-          ? this.cls.lt(candidate.val, best.val)
-          : this.cls.gt(candidate.val, best.val);
-      }
-    };
-
     for (const possibility of this.possibilities()) {
       const unit = this.describe(possibility);
       const isIncluded = exclude.indexOf(possibility) === -1;
@@ -335,9 +303,7 @@ export class Converter<
           singular: unit.singular,
           plural: unit.plural,
         };
-        if (best === null || isBetter(candidate, best)) {
-          best = candidate;
-        }
+        best = this.pickBest(candidate, best, cutOffNumber, isNegative);
       }
     }
 
@@ -351,6 +317,51 @@ export class Converter<
     }
 
     return best;
+  }
+
+  /**
+   * Returns whichever of `candidate` and `best` is the better `toBest` result,
+   * or `candidate` if there is no `best` yet.
+   *
+   * "Better" means closest to the cut-off, preferring not to fall short of it:
+   * a result that meets the cut-off always beats one that doesn't, and
+   * otherwise the result closer to the cut-off wins.
+   */
+  private pickBest(
+    candidate: BestResult<TUnits, TValue>,
+    best: BestResult<TUnits, TValue> | null,
+    cutOffNumber: number,
+    isNegative: boolean
+  ): BestResult<TUnits, TValue> {
+    if (best === null) {
+      return candidate;
+    }
+
+    const candidateMeetsCutOff = isNegative
+      ? this.cls.lte(candidate.val, cutOffNumber)
+      : this.cls.gte(candidate.val, cutOffNumber);
+    const bestMeetsCutOff = isNegative
+      ? this.cls.lte(best.val, cutOffNumber)
+      : this.cls.gte(best.val, cutOffNumber);
+
+    if (candidateMeetsCutOff !== bestMeetsCutOff) {
+      return candidateMeetsCutOff ? candidate : best;
+    }
+
+    // Both are on the same side of the cut-off, so keep whichever is closer:
+    // the smaller one if both meet it, the larger one if neither does
+    // (mirrored for negative values).
+    let candidateIsCloser: boolean;
+    if (candidateMeetsCutOff) {
+      candidateIsCloser = isNegative
+        ? this.cls.gt(candidate.val, best.val)
+        : this.cls.lt(candidate.val, best.val);
+    } else {
+      candidateIsCloser = isNegative
+        ? this.cls.lt(candidate.val, best.val)
+        : this.cls.gt(candidate.val, best.val);
+    }
+    return candidateIsCloser ? candidate : best;
   }
 
   /**
