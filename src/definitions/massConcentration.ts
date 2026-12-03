@@ -4,12 +4,7 @@ export type MassConcentrationUnits = MassConcentrationSIUnits;
 export type MassConcentrationSystems = 'SI';
 
 export type MassConcentrationSIUnits =
-  | 'mg/L'
-  | 'g/L'
-  | 'μg/L'
-  | 'kg/m3'
-  | 'g/mL'
-  | 'mg/mL';
+  'mg/L' | 'g/L' | 'μg/L' | 'kg/m3' | 'g/mL' | 'mg/mL';
 
 const SI: Record<MassConcentrationSIUnits, Unit> = {
   'mg/L': {
