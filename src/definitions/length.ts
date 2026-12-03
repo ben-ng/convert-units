@@ -4,14 +4,7 @@ export type LengthSystems = 'metric' | 'imperial';
 
 export type LengthMetricUnits = 'nm' | 'μm' | 'mm' | 'cm' | 'dm' | 'm' | 'km';
 export type LengthImperialUnits =
-  | 'mil'
-  | 'in'
-  | 'yd'
-  | 'ft-us'
-  | 'ft'
-  | 'fathom'
-  | 'mi'
-  | 'nMi';
+  'mil' | 'in' | 'yd' | 'ft-us' | 'ft' | 'fathom' | 'mi' | 'nMi';
 
 const metric: Record<LengthMetricUnits, Unit> = {
   nm: {

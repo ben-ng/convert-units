@@ -1,7 +1,6 @@
 import { Measure, Unit } from './../index.js';
 export type VolumeFlowRateUnits =
-  | VolumeFlowRateMetricUnits
-  | VolumeFlowRateImperialUnits;
+  VolumeFlowRateMetricUnits | VolumeFlowRateImperialUnits;
 export type VolumeFlowRateSystems = 'metric' | 'imperial';
 
 export type VolumeFlowRateMetricUnits =

@@ -1,10 +1,7 @@
 import { Measure, Unit } from './../index.js';
 
 export type DigitalUnits =
-  | DigitalBitUnits
-  | DigitalByteUnits
-  | DigitalIECBitUnits
-  | DigitalIECByteUnits;
+  DigitalBitUnits | DigitalByteUnits | DigitalIECBitUnits | DigitalIECByteUnits;
 
 export type DigitalSystems = 'bit' | 'byte' | 'IECBit' | 'IECByte';
 

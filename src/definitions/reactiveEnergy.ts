@@ -3,11 +3,7 @@ export type ReactiveEnergyUnits = ReactiveEnergySIUnits;
 export type ReactiveEnergySystems = 'SI';
 
 export type ReactiveEnergySIUnits =
-  | 'VARh'
-  | 'mVARh'
-  | 'kVARh'
-  | 'MVARh'
-  | 'GVARh';
+  'VARh' | 'mVARh' | 'kVARh' | 'MVARh' | 'GVARh';
 
 const SI: Record<ReactiveEnergySIUnits, Unit> = {
   VARh: {

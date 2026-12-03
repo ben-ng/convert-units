@@ -3,15 +3,7 @@ export type PressureUnits = PressureMetricUnits | PressureImperialUnits;
 export type PressureSystems = 'metric' | 'imperial';
 
 export type PressureMetricUnits =
-  | 'Pa'
-  | 'kPa'
-  | 'MPa'
-  | 'hPa'
-  | 'mbar'
-  | 'bar'
-  | 'torr'
-  | 'mH2O'
-  | 'mmHg';
+  'Pa' | 'kPa' | 'MPa' | 'hPa' | 'mbar' | 'bar' | 'torr' | 'mH2O' | 'mmHg';
 export type PressureImperialUnits = 'psi' | 'ksi' | 'inHg';
 
 const metric: Record<PressureMetricUnits, Unit> = {
