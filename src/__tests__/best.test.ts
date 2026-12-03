@@ -183,12 +183,11 @@ test('when no conversion meets the cut-off, cross-system', () => {
   const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
     length,
   });
-  const inputInches = convert(0.5).from('nm').to('in');
-  const actual = convert(inputInches)
+  const actual = convert(1e-8)
       .from('in')
       .toBest({ cutOffNumber: 1, system: 'metric' }),
     expected = {
-      val: 0.5,
+      val: 0.254,
       unit: 'nm',
       singular: 'Nanometer',
       plural: 'Nanometers',
