@@ -764,33 +764,7 @@ convert(4).from('cm').to('px');
 Migrating from v2 to v3+
 -----------------------
 
-This only applies if moving from `<=2.3.4` to `>=3.x`.
- 
-`index.js`
-```js
-import convert from 'convert-units';
-
-convert(1).from('m').to('mm');
-convert(1).from('m').to('ft');
-```
-
-The code above could be changed to match the following:
-
-`index.js`
-```js
-import convert from './convert';  // defined below
-
-convert(1).from('m').to('mm');
-convert(1).from('m').to('ft');
-```
-
-`convert.js`
-```js
-import configureMeasurements from 'convert-units';
-import allMeasures from 'convert-units/definitions/all';  
-
-export default configureMeasurements(allMeasures);
-```
+See [MIGRATION.md](MIGRATION.md) for how to upgrade from v2 to v3.
 
 Typescript
 ----------
