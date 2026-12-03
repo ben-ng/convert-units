@@ -243,6 +243,48 @@ test('return the original value/unit the convert value is zero', () => {
   expect(actual).toEqual(expected);
 });
 
+test('zero stays in its input unit', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(0).from('m').toBest(),
+    expected = {
+      val: 0,
+      unit: 'm',
+      singular: 'Meter',
+      plural: 'Meters',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('negative zero is treated as zero', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(-0).from('cm').toBest(),
+    expected = {
+      val: 0,
+      unit: 'cm',
+      singular: 'Centimeter',
+      plural: 'Centimeters',
+    };
+  expect(actual).toEqual(expected);
+});
+
+test('zero uses the anchor unit of a requested system', () => {
+  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
+    length,
+  });
+  const actual = convert(0).from('in').toBest({ system: 'metric' }),
+    expected = {
+      val: 0,
+      unit: 'm',
+      singular: 'Meter',
+      plural: 'Meters',
+    };
+  expect(actual).toEqual(expected);
+});
+
 test('Make sure that the first unit tested cannot become the best value if it is less than the cutOffNumber', () => {
   type TestMeasureSystems = 'test';
   type TestMeasureUnits = 'a' | 'al' | 'axl';

@@ -290,6 +290,29 @@ export class Converter<
       system = options.system ?? this.origin.system;
     }
 
+    // Zero is zero in every unit, so there is no "best" unit to pick. Keep the
+    // input unit, unless another system was requested; then use that system's
+    // anchor unit so the requested system is still respected.
+    if (this.cls.lte(this.val, 0) && this.cls.gte(this.val, 0)) {
+      const anchor =
+        system === this.origin.system ? null : this.anchorUnitOf(system);
+      if (anchor != null) {
+        const unit = this.describe(anchor);
+        return {
+          val: this.to(anchor),
+          unit: anchor,
+          singular: unit.singular,
+          plural: unit.plural,
+        };
+      }
+      return {
+        val: this.val,
+        unit: this.origin.abbr,
+        singular: this.origin.unit.name.singular,
+        plural: this.origin.unit.name.plural,
+      };
+    }
+
     let best: BestResult<TUnits, TValue> | null = null;
 
     for (const possibility of this.possibilities()) {
@@ -317,6 +340,36 @@ export class Converter<
     }
 
     return best;
+  }
+
+  /**
+   * Returns the anchor unit (`to_anchor` of 1, no `anchor_shift`) of the given
+   * system in the origin's measure, or `null` if the system has none.
+   */
+  private anchorUnitOf(system: TSystems | (string & {})): TUnits | null {
+    if (this.origin == null) return null;
+
+    const units = this.measureData[this.origin.measure].systems[
+      system as TSystems
+    ] as Partial<Record<TUnits, Unit>> | undefined;
+    if (units == null) return null;
+
+    for (const [abbr, unit] of Object.entries(units) as [TUnits, Unit][]) {
+      const toAnchor = this.convertFraction(unit.to_anchor);
+      const shift =
+        unit.anchor_shift == null
+          ? this.cls.create(0)
+          : this.convertFraction(unit.anchor_shift);
+      if (
+        this.cls.lte(toAnchor, 1) &&
+        this.cls.gte(toAnchor, 1) &&
+        this.cls.lte(shift, 0) &&
+        this.cls.gte(shift, 0)
+      ) {
+        return abbr;
+      }
+    }
+    return null;
   }
 
   /**
