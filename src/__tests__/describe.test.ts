@@ -12,8 +12,7 @@ test('get kg', () => {
       abbr: 'kg',
       measure: 'mass',
       system: 'metric',
-      singular: 'Kilogram',
-      plural: 'Kilograms',
+      description: 'kilograms',
     };
   expect(actual).toEqual(expected);
 });
@@ -27,8 +26,7 @@ test('get ac', () => {
       abbr: 'ac',
       measure: 'area',
       system: 'imperial',
-      singular: 'Acre',
-      plural: 'Acres',
+      description: 'acres',
     };
   expect(actual).toEqual(expected);
 });
@@ -42,8 +40,7 @@ test('get PS', () => {
       abbr: 'PS',
       measure: 'power',
       system: 'metric',
-      singular: 'Horsepower (metric)',
-      plural: 'Horsepower (metric)',
+      description: 'horsepower (metric)',
     };
   expect(actual).toEqual(expected);
 });
@@ -57,8 +54,7 @@ test('get hp', () => {
       abbr: 'hp',
       measure: 'power',
       system: 'imperial',
-      singular: 'Horsepower (British)',
-      plural: 'Horsepower (British)',
+      description: 'horsepower (British)',
     };
   expect(actual).toEqual(expected);
 });

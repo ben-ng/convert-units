@@ -7,62 +7,38 @@ export type TorqueImperialUnits = 'lbf-ft' | 'lbf-in' | 'ozf-in';
 
 const metric: Record<TorqueMetricUnits, Unit> = {
   Nm: {
-    name: {
-      singular: 'Newton-meter',
-      plural: 'Newton-meters',
-    },
+    description: 'newton-meters',
     to_anchor: 1,
   },
   cNm: {
-    name: {
-      singular: 'Centinewton-meter',
-      plural: 'Centinewton-meters',
-    },
+    description: 'centinewton-meters',
     to_anchor: 1e-2,
   },
   dNm: {
-    name: {
-      singular: 'Decinewton-meter',
-      plural: 'Decinewton-meters',
-    },
+    description: 'decinewton-meters',
     to_anchor: 1e-1,
   },
   kgm: {
-    name: {
-      singular: 'Kilogram-meter',
-      plural: 'Kilogram-meters',
-    },
+    description: 'kilogram-meters',
     to_anchor: 9.80665,
   },
   'kg-cm': {
-    name: {
-      singular: 'Kilogram-centimeter',
-      plural: 'Kilogram-centimeters',
-    },
+    description: 'kilogram-centimeters',
     to_anchor: 9.80665e-2,
   },
 };
 
 const imperial: Record<TorqueImperialUnits, Unit> = {
   'lbf-ft': {
-    name: {
-      singular: 'Pound-foot',
-      plural: 'Pound-feet',
-    },
+    description: 'pound-feet',
     to_anchor: 1,
   },
   'lbf-in': {
-    name: {
-      singular: 'Pound-inch',
-      plural: 'Pound-inches',
-    },
+    description: 'pound-inches',
     to_anchor: 8.333333333333333e-2, // 1 / 12,
   },
   'ozf-in': {
-    name: {
-      singular: 'Ounce-inch',
-      plural: 'Ounce-inches',
-    },
+    description: 'ounce-inches',
     to_anchor: 1 / 192,
   },
 };

@@ -7,34 +7,22 @@ export type PaceImperialUnits = 'min/mi' | 's/ft';
 
 const metric: Record<PaceMetricUnits, Unit> = {
   'min/km': {
-    name: {
-      singular: 'Minute per kilometre',
-      plural: 'Minutes per kilometre',
-    },
+    description: 'minutes per kilometer',
     to_anchor: 0.06,
   },
   's/m': {
-    name: {
-      singular: 'Second per metre',
-      plural: 'Seconds per metre',
-    },
+    description: 'seconds per meter',
     to_anchor: 1,
   },
 };
 
 const imperial: Record<PaceImperialUnits, Unit> = {
   'min/mi': {
-    name: {
-      singular: 'Minute per mile',
-      plural: 'Minutes per mile',
-    },
+    description: 'minutes per mile',
     to_anchor: 60 / 5280,
   },
   's/ft': {
-    name: {
-      singular: 'Second per foot',
-      plural: 'Seconds per foot',
-    },
+    description: 'seconds per foot',
     to_anchor: 1,
   },
 };

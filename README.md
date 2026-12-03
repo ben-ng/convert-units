@@ -75,7 +75,7 @@ To convert a unit to another unit within the same measure with the smallest valu
 
 ```js
 convert(12000).from('mm').toBest();
-// { val: 12, unit: 'm', ... }
+// { val: 12, unit: 'm', description: 'meters' }
 ```
 
 > Note: The `toBest` method is *subjective* and **does not work for all measures**.
@@ -84,31 +84,31 @@ If a *better* value is not found, then from unit is returned. This is also the c
 
 ```js
 convert(1).from('mm').toBest();
-// { val: 1, unit: 'mm', ... }
+// { val: 1, unit: 'mm', description: 'millimeters' }
 
 convert(0).from('mm').toBest();
-// { val: 0, unit: 'mm', ... }
+// { val: 0, unit: 'mm', description: 'millimeters' }
 ```
 
 Exclude units to get different results:
 
 ```js
 convert(12000).from('mm').toBest({ exclude: ['m'] });
-// { val: 1200, unit: 'cm', ... } (the smallest unit excluding meters)
+// { val: 120, unit: 'dm', description: 'decimeters' } (the smallest unit excluding meters)
 ```
 
 The best is always the smallest number above `1`. If the value is a negative number, the best is always the largest number below `-1`. The cut off number of either `1` or `-1` can be changed to get different results:
 
 ```js
 convert(900).from('mm').toBest({ cutOffNumber: 10 });
-// { val: 90, unit: 'cm', ... } (the smallest unit with a value equal to or above 10)
+// { val: 90, unit: 'cm', description: 'centimeters' } (the smallest unit with a value equal to or above 10)
 
 convert(1000).from('mm').toBest({ cutOffNumber: 10 });
-// { val: 100, unit: 'cm', plural: 'Centimeters' } (the smallest unit with a value equal to or above 10)
+// { val: 10, unit: 'dm', description: 'decimeters' } (the smallest unit with a value equal to or above 10)
 
 // by default the system of the origin is used, the `system` option overwrites this behaviour
 convert(254).from('mm').toBest({ system: 'imperial' }); // ('mm' is metric)
-// { val: 10, unit: 'in', plural: 'Inches' }            // ('in' is imperial)
+// { val: 10, unit: 'in', description: 'inches' }            // ('in' is imperial)
 ```
 
 List all available measures:
@@ -160,8 +160,7 @@ convert().describe('kg');
     abbr: 'kg',
     measure: 'mass',
     system: 'metric',
-    singular: 'Kilogram',
-    plural: 'Kilograms',
+    description: 'kilograms',
   }
 */
 ```
@@ -175,8 +174,7 @@ convert().list();
     abbr: 'kg',
     measure: 'mass',
     system: 'metric',
-    singular: 'Kilogram',
-    plural: 'Kilograms',
+    description: 'kilograms',
   }, ...]
 */
 ```
@@ -190,11 +188,81 @@ convert().list('mass');
     abbr: 'kg',
     measure: 'mass',
     system: 'metric',
-    singular: 'Kilogram',
-    plural: 'Kilograms',
+    description: 'kilograms',
   }, ...]
 */
 ```
+
+Unit descriptions
+-----------------
+
+Every unit has a `description`, returned by `describe()`, `list()` and `toBest()`. It's a developer-facing aid that explains what a key means, which helps with keys that aren't obvious:
+
+```js
+convert().describe('ft-us').description;  // 'US survey feet'
+convert().describe('kgf').description;    // 'kilograms-force'
+convert().describe('nMi').description;    // 'nautical miles'
+```
+
+Descriptions are not intended for display to end users:
+
+- They are not localized. They are English plural names in lower case, except proper nouns and abbreviations (for example 'meters', 'US survey feet', 'degrees Celsius', 'pH'), following the SI and NIST convention for unit names. They use one spelling throughout the library ("meter", "liter"). Programming languages and their APIs mostly use US spelling already (`color`, `initialize`, and `Intl`'s own unit identifiers `meter` and `liter`), so this developer-facing field follows the same convention.
+- Pull requests that change their spelling won't be accepted. Both "metre" and "meter" are official spellings, and picking a label for your users is your app's job (see below).
+
+Unit keys (`'m'`, `'ft-us'`, `'kg'`, ...) are the stable identifiers. `describe()`, `list()` and `toBest()` all include `description`. Custom units must set it too.
+
+Displaying unit names
+---------------------
+
+`convert-units` doesn't ship user-facing display names. Map unit keys to whatever labels your app needs. The right label depends on the user's locale.
+
+For many common units, the built-in [`Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#unit) can do the localization. It only supports a fixed set of [sanctioned units](https://tc39.es/ecma402/#table-sanctioned-single-unit-identifiers), so map the keys you use:
+
+```js
+// convert-units key -> Intl.NumberFormat "sanctioned" unit identifier
+const INTL_UNITS = {
+  // length
+  mm: 'millimeter', cm: 'centimeter', m: 'meter', km: 'kilometer',
+  in: 'inch', ft: 'foot', yd: 'yard', mi: 'mile',
+  // volume
+  ml: 'milliliter', l: 'liter', 'fl-oz': 'fluid-ounce', gal: 'gallon',
+  // mass
+  g: 'gram', kg: 'kilogram', oz: 'ounce', lb: 'pound', st: 'stone',
+  // temperature
+  C: 'celsius', F: 'fahrenheit',
+  // time
+  ms: 'millisecond', s: 'second', min: 'minute', h: 'hour',
+  d: 'day', week: 'week', month: 'month', year: 'year',
+  // speed
+  'm/s': 'meter-per-second', 'km/h': 'kilometer-per-hour', mph: 'mile-per-hour',
+  // area, angle, digital
+  ha: 'hectare', ac: 'acre', deg: 'degree',
+  bit: 'bit', byte: 'byte', kB: 'kilobyte', MB: 'megabyte', GB: 'gigabyte',
+};
+
+function formatUnit(value, unit, locale) {
+  const intlUnit = INTL_UNITS[unit];
+  if (intlUnit == null) {
+    return `${value} ${unit}`; // not covered by Intl: supply your own label
+  }
+  return new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit: intlUnit,
+    unitDisplay: 'long',
+  }).format(value);
+}
+
+const best = convert(12000).from('mm').toBest(); // { val: 12, unit: 'm', description: 'meters' }
+
+formatUnit(best.val, best.unit, 'en-US');  // '12 meters'
+formatUnit(best.val, best.unit, 'en-GB');  // '12 metres'
+formatUnit(convert(1).from('gal').to('l'), 'l', 'en-US');  // '3.785 liters'
+formatUnit(convert(1).from('gal').to('l'), 'l', 'en-GB');  // '3.785 litres'
+formatUnit(convert(100).from('C').to('F'), 'F', 'en-GB');  // '212 degrees Fahrenheit'
+formatUnit(2, 'ft-us', 'en-US');  // '2 ft-us' (no Intl unit for the US survey foot)
+```
+
+Not every unit has an `Intl` equivalent. For example, there is nothing for `ft-us`, `fathom`, `nMi`, `kWh` or `psi`. Supply your own labels for those. Also note that `Intl` labels don't say which variant they mean: `gallon` is just "gallons" in every locale, while `gal` in this library is the US gallon.
 
 Custom Measures
 ---------------
@@ -229,7 +297,7 @@ const measure = {
 ```
 </details>
 
-Now the measure is ready to define some units. The first unit that needs to be defined for each system is the base unit. The base unit is like all other units except that it's the unit used to convert between systems and every other unit in the system will be configured to convert directly to it. Below is an example of a base unit for the `A` system.
+Now the measure is ready to define some units. The first unit that needs to be defined for each system is the base unit. The base unit is like all other units except that it's the unit used to convert between systems and every other unit in the system will be configured to convert directly to it. Every unit needs a `description`: a short, developer-facing plural name that says what the key means (see [Unit descriptions](#unit-descriptions)). Below is an example of a base unit for the `A` system.
 
 <details>
 <summary>Code example:</summary>
@@ -239,11 +307,8 @@ const measure = {
   customMeasure: {
     systems: {
       A: {
-        a: {  // the name of the unit (commonly an abbreviation)
-          name: {  // human friendly names for the unit
-            singular: 'a',
-            plural: 'as',
-          },
+        a: {  // the unit key (commonly an abbreviation), used to identify the unit
+          description: 'as',  // developer-facing plural name
         }
       },
       // ignoring C & B for now
@@ -253,7 +318,7 @@ const measure = {
 ```
 </details>
 
-Each unit also needs to a `to_anchor` property. `to_anchor` holds a number that represents the factor needed to go from another unit in the system to the base unit. In the case of the `a` unit, the value will be `1`. The value for all base units in every system should be `1` because if you convert `5 a` to `a` the result should be `5 a`. This is because the value of `to_anchor` is multiplied by the value of the unit being converted from. So in this case, `5 * 1 = 5`.
+Each unit needs a `to_anchor` property. `to_anchor` holds a number that represents the factor needed to go from another unit in the system to the base unit. In the case of the `a` unit, the value will be `1`. The value for all base units in every system should be `1` because if you convert `5 a` to `a` the result should be `5 a`. This is because the value of `to_anchor` is multiplied by the value of the unit being converted from. So in this case, `5 * 1 = 5`.
 
 <details>
 <summary>Code example:</summary>
@@ -264,10 +329,7 @@ const measure = {
     systems: {
       A: {
         a: {
-          name: {
-            singular: 'a',
-            plural: 'as',
-          },
+          description: 'as',
           to_anchor: 1,
         }
       },
@@ -289,17 +351,11 @@ const measure = {
     systems: {
       A: {
         ah: {  // new unit, ah
-          name: {
-            singular: 'ah',
-            plural: 'ahs',
-          },
+          description: 'ahs',
           to_anchor: 1e1,  // = 10 ^ 1 = 10
         },
         a: {
-          name: {
-            singular: 'a',
-            plural: 'as',
-          },
+          description: 'as',
           to_anchor: 1,
         }
       },
@@ -321,24 +377,15 @@ const measure = {
     systems: {
       A: {
         ah: {  // new unit, ah
-          name: {
-            singular: 'ah',
-            plural: 'ahs',
-          },
+          description: 'ahs',
           to_anchor: 1e1,  // = 10 ^ 1 = 10
         },
         a: {
-          name: {
-            singular: 'a',
-            plural: 'as',
-          },
+          description: 'as',
           to_anchor: 1,
         }
         al: {  // new unit, al
-          name: {
-            singular: 'al',
-            plural: 'als',
-          },
+          description: 'als',
           to_anchor: 1e-1,  // = 10 ^ -1 = 0.1
         },
       },
@@ -360,24 +407,15 @@ const measure = {
     systems: {
       A: {
         ah: {  // new unit, ah
-          name: {
-            singular: 'ah',
-            plural: 'ahs',
-          },
+          description: 'ahs',
           to_anchor: 1e1,  // = 10 ^ 1 = 10
         },
         a: {
-          name: {
-            singular: 'a',
-            plural: 'as',
-          },
+          description: 'as',
           to_anchor: 1,
         }
         al: {  // new unit, al
-          name: {
-            singular: 'al',
-            plural: 'als',
-          },
+          description: 'als',
           to_anchor: 1e-1,  // = 10 ^ -1 = 0.1
           anchor_shift: 5,
         },
@@ -400,70 +438,43 @@ const measure = {
     systems: {
       A: {
         ah: {
-          name: {
-            singular: 'ah',
-            plural: 'ahs',
-          },
+          description: 'ahs',
           to_anchor: 1e1,
         },
         a: {
-          name: {
-            singular: 'a',
-            plural: 'as',
-          },
+          description: 'as',
           to_anchor: 1,
         },
         al: {
-          name: {
-            singular: 'al',
-            plural: 'als',
-          },
+          description: 'als',
           to_anchor: 1e-1,
         },
       },
       B: {
         bh: {
-          name: {
-            singular: 'bh',
-            plural: 'bhs',
-          },
+          description: 'bhs',
           to_anchor: 1e1,
         },
         b: {
-          name: {
-            singular: 'b',
-            plural: 'bs',
-          },
+          description: 'bs',
           to_anchor: 1,
         },
         bl: {
-          name: {
-            singular: 'bl',
-            plural: 'bls',
-          },
+          description: 'bls',
           to_anchor: 1e-1,
         },
       },
       C: {
         ch: {
-          name: {
-            singular: 'ch',
-            plural: 'chs',
-          },
+          description: 'chs',
           to_anchor: 1e1,
         },
         c: {
-          name: {
-            singular: 'c',
-            plural: 'cs',
-          },
+          description: 'cs',
           to_anchor: 1,
         },
         cl: {
-          name: {
-            singular: 'cl',
-            plural: 'cls',
-          },
+          description: 'cls',
           to_anchor: 1e-1,
         },
       },
@@ -600,73 +611,46 @@ const measure = {
     systems: {
       A: {
         ah: {
-          name: {
-            singular: 'ah',
-            plural: 'ahs',
-          },
+          description: 'ahs',
           to_anchor: 1e1,
         },
         a: {
-          name: {
-            singular: 'a',
-            plural: 'as',
-          },
+          description: 'as',
           // to_anchor: The factor used to reach the base unit
           // The base unit should have a to_anchor value of 1
           // Eg. 1 a -> al = 1a * 1e-1 (to_anchor of al) = 10 al
           to_anchor: 1,
         },
         al: {
-          name: {
-            singular: 'al',
-            plural: 'als',
-          },
+          description: 'als',
           to_anchor: 1e-1,
         },
       },
       B: {
         bh: {
-          name: {
-            singular: 'bh',
-            plural: 'bhs',
-          },
+          description: 'bhs',
           to_anchor: 1e1,
         },
         b: {
-          name: {
-            singular: 'b',
-            plural: 'bs',
-          },
+          description: 'bs',
           to_anchor: 1,
         },
         bl: {
-          name: {
-            singular: 'bl',
-            plural: 'bls',
-          },
+          description: 'bls',
           to_anchor: 1e-1,
         },
       },
       C: {
         ch: {
-          name: {
-            singular: 'ch',
-            plural: 'chs',
-          },
+          description: 'chs',
           to_anchor: 1e1,
         },
         c: {
-          name: {
-            singular: 'c',
-            plural: 'cs',
-          },
+          description: 'cs',
           to_anchor: 1,
         },
         cl: {
-          name: {
-            singular: 'cl',
-            plural: 'cls',
-          },
+          description: 'cls',
           to_anchor: 1e-1,
         },
       },
@@ -755,10 +739,7 @@ const extendedLength: Measure<LengthSystems, NewLengthUnits> = {
     metric: {
       ...length.systems.metric,
       px: {
-        name: {
-          singular: 'Pixel',
-          plural: 'Pixels',
-        },
+        description: 'pixels',
         to_anchor: 0.0254 / DPI,
       },
     },
@@ -783,33 +764,7 @@ convert(4).from('cm').to('px');
 Migrating from v2 to v3+
 -----------------------
 
-This only applies if moving from `<=2.3.4` to `>=3.x`.
- 
-`index.js`
-```js
-import convert from 'convert-units';
-
-convert(1).from('m').to('mm');
-convert(1).from('m').to('ft');
-```
-
-The code above could be changed to match the following:
-
-`index.js`
-```js
-import convert from './convert';  // defined below
-
-convert(1).from('m').to('mm');
-convert(1).from('m').to('ft');
-```
-
-`convert.js`
-```js
-import configureMeasurements from 'convert-units';
-import allMeasures from 'convert-units/definitions/all';  
-
-export default configureMeasurements(allMeasures);
-```
+See [MIGRATION.md](MIGRATION.md) for how to upgrade from v2 to v3.
 
 Typescript
 ----------

@@ -19,94 +19,55 @@ export type PiecesUnitUnits =
 
 const unit: Record<PiecesUnitUnits, Unit> = {
   pcs: {
-    name: {
-      singular: 'Piece',
-      plural: 'Pieces',
-    },
+    description: 'pieces',
     to_anchor: 1,
   },
   'bk-doz': {
-    name: {
-      singular: 'Bakers Dozen',
-      plural: 'Bakers Dozen',
-    },
+    description: "baker's dozens",
     to_anchor: 13,
   },
   cp: {
-    name: {
-      singular: 'Couple',
-      plural: 'Couples',
-    },
+    description: 'couples',
     to_anchor: 2,
   },
   'doz-doz': {
-    name: {
-      singular: 'Dozen Dozen',
-      plural: 'Dozen Dozen',
-    },
+    description: 'dozen dozen',
     to_anchor: 144,
   },
   doz: {
-    name: {
-      singular: 'Dozen',
-      plural: 'Dozens',
-    },
+    description: 'dozens',
     to_anchor: 12,
   },
   'gr-gr': {
-    name: {
-      singular: 'Great Gross',
-      plural: 'Great Gross',
-    },
+    description: 'great gross',
     to_anchor: 1728,
   },
   gros: {
-    name: {
-      singular: 'Gross',
-      plural: 'Gross',
-    },
+    description: 'gross',
     to_anchor: 144,
   },
   'half-dozen': {
-    name: {
-      singular: 'Half Dozen',
-      plural: 'Half Dozen',
-    },
+    description: 'half dozens',
     to_anchor: 6,
   },
   'long-hundred': {
-    name: {
-      singular: 'Long Hundred',
-      plural: 'Long Hundred',
-    },
+    description: 'long hundreds',
     to_anchor: 120,
   },
   ream: {
-    name: {
-      singular: 'Reams',
-      plural: 'Reams',
-    },
+    description: 'reams',
     to_anchor: 500,
   },
   scores: {
-    name: {
-      singular: 'Scores',
-      plural: 'Scores',
-    },
+    description: 'scores',
     to_anchor: 20,
   },
   'sm-gr': {
-    name: {
-      singular: 'Small Gross',
-      plural: 'Small Gross',
-    },
+    description: 'small gross',
     to_anchor: 120,
   },
   trio: {
-    name: {
-      singular: 'Trio',
-      plural: 'Trio',
-    },
+    description: 'trios',
     to_anchor: 3,
   },
 };

@@ -7,69 +7,42 @@ export type PowerImperialUnits = 'Btu/s' | 'ft-lb/s' | 'hp';
 
 const metric: Record<PowerMetricUnits, Unit> = {
   W: {
-    name: {
-      singular: 'Watt',
-      plural: 'Watts',
-    },
+    description: 'watts',
     to_anchor: 1,
   },
   mW: {
-    name: {
-      singular: 'Milliwatt',
-      plural: 'Milliwatts',
-    },
+    description: 'milliwatts',
     to_anchor: 1e-3,
   },
   kW: {
-    name: {
-      singular: 'Kilowatt',
-      plural: 'Kilowatts',
-    },
+    description: 'kilowatts',
     to_anchor: 1e3,
   },
   MW: {
-    name: {
-      singular: 'Megawatt',
-      plural: 'Megawatts',
-    },
+    description: 'megawatts',
     to_anchor: 1e6,
   },
   GW: {
-    name: {
-      singular: 'Gigawatt',
-      plural: 'Gigawatts',
-    },
+    description: 'gigawatts',
     to_anchor: 1e9,
   },
   PS: {
-    name: {
-      singular: 'Horsepower (metric)',
-      plural: 'Horsepower (metric)',
-    },
+    description: 'horsepower (metric)',
     to_anchor: 735.49875,
   },
 };
 
 const imperial: Record<PowerImperialUnits, Unit> = {
   'Btu/s': {
-    name: {
-      singular: 'British thermal unit per second',
-      plural: 'British thermal units per second',
-    },
+    description: 'British thermal units per second',
     to_anchor: 778.16937,
   },
   'ft-lb/s': {
-    name: {
-      singular: 'Foot-pound per second',
-      plural: 'Foot-pounds per second',
-    },
+    description: 'foot-pounds per second',
     to_anchor: 1,
   },
   hp: {
-    name: {
-      singular: 'Horsepower (British)',
-      plural: 'Horsepower (British)',
-    },
+    description: 'horsepower (British)',
     to_anchor: 550,
   },
 };

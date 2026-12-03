@@ -6,38 +6,23 @@ export type ReactivePowerSIUnits = 'VAR' | 'mVAR' | 'kVAR' | 'MVAR' | 'GVAR';
 
 const SI: Record<ReactivePowerSIUnits, Unit> = {
   VAR: {
-    name: {
-      singular: 'Volt-Ampere Reactive',
-      plural: 'Volt-Amperes Reactive',
-    },
+    description: 'volt-amperes reactive',
     to_anchor: 1,
   },
   mVAR: {
-    name: {
-      singular: 'Millivolt-Ampere Reactive',
-      plural: 'Millivolt-Amperes Reactive',
-    },
+    description: 'millivolt-amperes reactive',
     to_anchor: 1e-3,
   },
   kVAR: {
-    name: {
-      singular: 'Kilovolt-Ampere Reactive',
-      plural: 'Kilovolt-Amperes Reactive',
-    },
+    description: 'kilovolt-amperes reactive',
     to_anchor: 1e3,
   },
   MVAR: {
-    name: {
-      singular: 'Megavolt-Ampere Reactive',
-      plural: 'Megavolt-Amperes Reactive',
-    },
+    description: 'megavolt-amperes reactive',
     to_anchor: 1e6,
   },
   GVAR: {
-    name: {
-      singular: 'Gigavolt-Ampere Reactive',
-      plural: 'Gigavolt-Amperes Reactive',
-    },
+    description: 'gigavolt-amperes reactive',
     to_anchor: 1e9,
   },
 };

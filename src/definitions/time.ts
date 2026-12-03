@@ -18,99 +18,63 @@ export type TimeSIUnits =
 
 const SI: Record<TimeSIUnits, Unit> = {
   ns: {
-    name: {
-      singular: 'Nanosecond',
-      plural: 'Nanoseconds',
-    },
+    description: 'nanoseconds',
     to_anchor: {
       numerator: 1,
       denominator: 1e9,
     },
   },
   mu: {
-    name: {
-      singular: 'Microsecond',
-      plural: 'Microseconds',
-    },
+    description: 'microseconds',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   ms: {
-    name: {
-      singular: 'Millisecond',
-      plural: 'Milliseconds',
-    },
+    description: 'milliseconds',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   s: {
-    name: {
-      singular: 'Second',
-      plural: 'Seconds',
-    },
+    description: 'seconds',
     to_anchor: 1,
   },
   min: {
-    name: {
-      singular: 'Minute',
-      plural: 'Minutes',
-    },
+    description: 'minutes',
     to_anchor: 60,
   },
   h: {
-    name: {
-      singular: 'Hour',
-      plural: 'Hours',
-    },
+    description: 'hours',
     to_anchor: 3.6e3, // 60 * 60
   },
   d: {
-    name: {
-      singular: 'Day',
-      plural: 'Days',
-    },
+    description: 'days',
     to_anchor: 8.64e4, // 60 * 60 * 24
   },
   week: {
-    name: {
-      singular: 'Week',
-      plural: 'Weeks',
-    },
+    description: 'weeks',
     to_anchor: 6.048e5, // 60 * 60 * 24 * 7
   },
   month: {
-    name: {
-      singular: 'Month',
-      plural: 'Months',
-    },
+    description: 'months',
     to_anchor: {
       numerator: 3.15576e7, // 60 * 60 * 24 * 365.25
       denominator: 12,
     },
   },
   year: {
-    name: {
-      singular: 'Year',
-      plural: 'Years',
-    },
+    description: 'years',
     to_anchor: 3.15576e7, // 60 * 60 * 24 * 365.25,
   },
   decade: {
-    name: {
-      singular: 'Decade',
-      plural: 'Decades',
-    },
+    description: 'decades',
     to_anchor: 3.15576e8, // 60 * 60 * 24 * 365.25 * 10,
   },
   century: {
-    name: {
-      singular: 'Century',
-      plural: 'Centuries',
-    },
+    description: 'centuries',
     to_anchor: 3.15576e9, // 60 * 60 * 24 * 365.25 * 100,
   },
 };

@@ -6,44 +6,29 @@ export type ChargeSIUnits = 'c' | 'mC' | 'μC' | 'nC' | 'pC';
 
 const SI: Record<ChargeSIUnits, Unit> = {
   c: {
-    name: {
-      singular: 'Coulomb',
-      plural: 'Coulombs',
-    },
+    description: 'coulombs',
     to_anchor: 1,
   },
   mC: {
-    name: {
-      singular: 'Millicoulomb',
-      plural: 'Millicoulombs',
-    },
+    description: 'millicoulombs',
     to_anchor: {
       numerator: 1,
       denominator: 1000,
     },
   },
   μC: {
-    name: {
-      singular: 'Microcoulomb',
-      plural: 'Microcoulombs',
-    },
+    description: 'microcoulombs',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   nC: {
-    name: {
-      singular: 'Nanocoulomb',
-      plural: 'Nanocoulombs',
-    },
+    description: 'nanocoulombs',
     to_anchor: 1e-9,
   },
   pC: {
-    name: {
-      singular: 'Picocoulomb',
-      plural: 'Picocoulombs',
-    },
+    description: 'picocoulombs',
     to_anchor: 1e-12,
   },
 };

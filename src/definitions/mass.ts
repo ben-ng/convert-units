@@ -7,78 +7,51 @@ export type MassImperialUnits = 'oz' | 'lb' | 'st' | 't';
 
 const metric: Record<MassMetricUnits, Unit> = {
   mcg: {
-    name: {
-      singular: 'Microgram',
-      plural: 'Micrograms',
-    },
+    description: 'micrograms',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   mg: {
-    name: {
-      singular: 'Milligram',
-      plural: 'Milligrams',
-    },
+    description: 'milligrams',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   g: {
-    name: {
-      singular: 'Gram',
-      plural: 'Grams',
-    },
+    description: 'grams',
     to_anchor: 1,
   },
   kg: {
-    name: {
-      singular: 'Kilogram',
-      plural: 'Kilograms',
-    },
+    description: 'kilograms',
     to_anchor: 1e3,
   },
   mt: {
-    name: {
-      singular: 'Metric Tonne',
-      plural: 'Metric Tonnes',
-    },
+    description: 'metric tonnes',
     to_anchor: 1e6,
   },
 };
 
 const imperial: Record<MassImperialUnits, Unit> = {
   oz: {
-    name: {
-      singular: 'Ounce',
-      plural: 'Ounces',
-    },
+    description: 'ounces',
     to_anchor: {
       numerator: 1,
       denominator: 16,
     },
   },
   lb: {
-    name: {
-      singular: 'Pound',
-      plural: 'Pounds',
-    },
+    description: 'pounds',
     to_anchor: 1,
   },
   st: {
-    name: {
-      singular: 'Stone',
-      plural: 'Stones',
-    },
+    description: 'stones',
     to_anchor: 14,
   },
   t: {
-    name: {
-      singular: 'Ton',
-      plural: 'Tons',
-    },
+    description: 'short tons',
     to_anchor: 2e3,
   },
 };

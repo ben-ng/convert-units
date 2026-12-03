@@ -74,40 +74,18 @@ test('list system key is string', () => {
   expect(typeof firstItem.system).toBe('string');
 });
 
-test('list has singular key', () => {
+test('list items only contain abbr, measure, system and description', () => {
   const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
     length,
   });
-  const list = convert().list(),
-    firstItem = list[0];
-  expect(Object.keys(firstItem)).toContain('singular');
-});
-
-test('list singular key is string', () => {
-  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
-    length,
-  });
-  const list = convert().list(),
-    firstItem = list[0];
-  expect(typeof firstItem.singular).toBe('string');
-});
-
-test('list has plural key', () => {
-  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
-    length,
-  });
-  const list = convert().list(),
-    firstItem = list[0];
-  expect(Object.keys(firstItem)).toContain('plural');
-});
-
-test('list plural key is string', () => {
-  const convert = configureMeasurements<'length', LengthSystems, LengthUnits>({
-    length,
-  });
-  const list = convert().list(),
-    firstItem = list[0];
-  expect(typeof firstItem.plural).toBe('string');
+  for (const item of convert().list()) {
+    expect(Object.keys(item).sort()).toEqual([
+      'abbr',
+      'description',
+      'measure',
+      'system',
+    ]);
+  }
 });
 
 test('list by measure', () => {

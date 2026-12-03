@@ -9,97 +9,58 @@ export type EnergyNutritionUnits = 'kcal' | 'cal';
 
 const SI: Record<EnergySIUnits, Unit> = {
   Ws: {
-    name: {
-      singular: 'Watt-second',
-      plural: 'Watt-seconds',
-    },
+    description: 'watt-seconds',
     to_anchor: 1,
   },
   Wm: {
-    name: {
-      singular: 'Watt-minute',
-      plural: 'Watt-minutes',
-    },
+    description: 'watt-minutes',
     to_anchor: 60,
   },
   Wh: {
-    name: {
-      singular: 'Watt-hour',
-      plural: 'Watt-hours',
-    },
+    description: 'watt-hours',
     to_anchor: 3600,
   },
   mWh: {
-    name: {
-      singular: 'Milliwatt-hour',
-      plural: 'Milliwatt-hours',
-    },
+    description: 'milliwatt-hours',
     to_anchor: 3.6,
   },
   kWh: {
-    name: {
-      singular: 'Kilowatt-hour',
-      plural: 'Kilowatt-hours',
-    },
+    description: 'kilowatt-hours',
     to_anchor: 3.6e6,
   },
   MWh: {
-    name: {
-      singular: 'Megawatt-hour',
-      plural: 'Megawatt-hours',
-    },
+    description: 'megawatt-hours',
     to_anchor: 3.6e9,
   },
   GWh: {
-    name: {
-      singular: 'Gigawatt-hour',
-      plural: 'Gigawatt-hours',
-    },
+    description: 'gigawatt-hours',
     to_anchor: 3.6e12,
   },
   J: {
-    name: {
-      singular: 'Joule',
-      plural: 'Joules',
-    },
+    description: 'joules',
     to_anchor: 1,
   },
   kJ: {
-    name: {
-      singular: 'Kilojoule',
-      plural: 'Kilojoules',
-    },
+    description: 'kilojoules',
     to_anchor: 1000,
   },
   MJ: {
-    name: {
-      singular: 'Megajoule',
-      plural: 'Megajoules',
-    },
+    description: 'megajoules',
     to_anchor: 1e6,
   },
   GJ: {
-    name: {
-      singular: 'Gigajoule',
-      plural: 'Gigajoules',
-    },
+    description: 'gigajoules',
     to_anchor: 1e9,
   },
 };
 
 const nutrition: Record<EnergyNutritionUnits, Unit> = {
   cal: {
-    name: {
-      singular: 'calorie',
-      plural: 'calories',
-    },
+    description: 'calories',
     to_anchor: 1,
   },
   kcal: {
-    name: {
-      singular: 'Kilocalorie',
-      plural: 'Kilocalories',
-    },
+    description: 'kilocalories',
     to_anchor: 1000,
   },
 };

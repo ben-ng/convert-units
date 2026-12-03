@@ -6,38 +6,23 @@ export type ApparentPowerMetricUnits = 'VA' | 'mVA' | 'kVA' | 'MVA' | 'GVA';
 
 const SI: Record<ApparentPowerMetricUnits, Unit> = {
   VA: {
-    name: {
-      singular: 'Volt-Ampere',
-      plural: 'Volt-Amperes',
-    },
+    description: 'volt-amperes',
     to_anchor: 1,
   },
   mVA: {
-    name: {
-      singular: 'Millivolt-Ampere',
-      plural: 'Millivolt-Amperes',
-    },
+    description: 'millivolt-amperes',
     to_anchor: 1e-3,
   },
   kVA: {
-    name: {
-      singular: 'Kilovolt-Ampere',
-      plural: 'Kilovolt-Amperes',
-    },
+    description: 'kilovolt-amperes',
     to_anchor: 1e3,
   },
   MVA: {
-    name: {
-      singular: 'Megavolt-Ampere',
-      plural: 'Megavolt-Amperes',
-    },
+    description: 'megavolt-amperes',
     to_anchor: 1e6,
   },
   GVA: {
-    name: {
-      singular: 'Gigavolt-Ampere',
-      plural: 'Gigavolt-Amperes',
-    },
+    description: 'gigavolt-amperes',
     to_anchor: 1e9,
   },
 };

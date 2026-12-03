@@ -55,400 +55,262 @@ export type VolumeFlowRateImperialUnits =
 
 const metric: Record<VolumeFlowRateMetricUnits, Unit> = {
   'mm3/s': {
-    name: {
-      singular: 'Cubic Millimeter per second',
-      plural: 'Cubic Millimeters per second',
-    },
+    description: 'cubic millimeters per second',
     to_anchor: {
       numerator: 1,
       denominator: 1e6,
     },
   },
   'cm3/s': {
-    name: {
-      singular: 'Cubic Centimeter per second',
-      plural: 'Cubic Centimeters per second',
-    },
+    description: 'cubic centimeters per second',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   'dm3/s': {
-    name: {
-      singular: 'Cubic Decimeter per second',
-      plural: 'Cubic Decimeters per second',
-    },
+    description: 'cubic decimeters per second',
     to_anchor: 1,
   },
   'dm3/min': {
-    name: {
-      singular: 'Cubic Decimeter per minute',
-      plural: 'Cubic Decimeters per minute',
-    },
+    description: 'cubic decimeters per minute',
     to_anchor: 1 / 60,
   },
   'dm3/h': {
-    name: {
-      singular: 'Cubic Decimeter per hour',
-      plural: 'Cubic Decimeters per hour',
-    },
+    description: 'cubic decimeters per hour',
     to_anchor: 1 / 3600,
   },
   'dm3/d': {
-    name: {
-      singular: 'Cubic Decimeter per day',
-      plural: 'Cubic Decimeters per day',
-    },
+    description: 'cubic decimeters per day',
     to_anchor: 1 / 86400,
   },
   'dm3/a': {
-    name: {
-      singular: 'Cubic Decimeter per year',
-      plural: 'Cubic Decimeters per year',
-    },
+    description: 'cubic decimeters per year',
     to_anchor: 1 / 31557600,
   },
   'ml/s': {
-    name: {
-      singular: 'Millilitre per second',
-      plural: 'Millilitres per second',
-    },
+    description: 'milliliters per second',
     to_anchor: {
       numerator: 1,
       denominator: 1e3,
     },
   },
   'cl/s': {
-    name: {
-      singular: 'Centilitre per second',
-      plural: 'Centilitres per second',
-    },
+    description: 'centiliters per second',
     to_anchor: {
       numerator: 1,
       denominator: 100,
     },
   },
   'dl/s': {
-    name: {
-      singular: 'Decilitre per second',
-      plural: 'Decilitres per second',
-    },
+    description: 'deciliters per second',
     to_anchor: {
       numerator: 1,
       denominator: 10,
     },
   },
   'l/s': {
-    name: {
-      singular: 'Litre per second',
-      plural: 'Litres per second',
-    },
+    description: 'liters per second',
     to_anchor: 1,
   },
   'l/min': {
-    name: {
-      singular: 'Litre per minute',
-      plural: 'Litres per minute',
-    },
+    description: 'liters per minute',
     to_anchor: {
       numerator: 1,
       denominator: 60,
     },
   },
   'l/h': {
-    name: {
-      singular: 'Litre per hour',
-      plural: 'Litres per hour',
-    },
+    description: 'liters per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6e3,
     },
   },
   'l/d': {
-    name: {
-      singular: 'Litre per day',
-      plural: 'Litres per day',
-    },
+    description: 'liters per day',
     to_anchor: 1 / 86400,
   },
   'l/a': {
-    name: {
-      singular: 'Litre per year',
-      plural: 'Litres per year',
-    },
+    description: 'liters per year',
     to_anchor: 1 / 31557600,
   },
   'kl/s': {
-    name: {
-      singular: 'Kilolitre per second',
-      plural: 'Kilolitres per second',
-    },
+    description: 'kiloliters per second',
     to_anchor: 1e3,
   },
   'kl/min': {
-    name: {
-      singular: 'Kilolitre per minute',
-      plural: 'Kilolitres per minute',
-    },
+    description: 'kiloliters per minute',
     to_anchor: {
       numerator: 50,
       denominator: 3,
     },
   },
   'kl/h': {
-    name: {
-      singular: 'Kilolitre per hour',
-      plural: 'Kilolitres per hour',
-    },
+    description: 'kiloliters per hour',
     to_anchor: {
       numerator: 5,
       denominator: 18,
     },
   },
   'm3/s': {
-    name: {
-      singular: 'Cubic meter per second',
-      plural: 'Cubic meters per second',
-    },
+    description: 'cubic meters per second',
     to_anchor: 1e3,
   },
   'm3/min': {
-    name: {
-      singular: 'Cubic meter per minute',
-      plural: 'Cubic meters per minute',
-    },
+    description: 'cubic meters per minute',
     to_anchor: {
       numerator: 50,
       denominator: 3,
     },
   },
   'm3/h': {
-    name: {
-      singular: 'Cubic meter per hour',
-      plural: 'Cubic meters per hour',
-    },
+    description: 'cubic meters per hour',
     to_anchor: {
       numerator: 5,
       denominator: 18,
     },
   },
   'm3/d': {
-    name: {
-      singular: 'Cubic meter per day',
-      plural: 'Cubic meters per day',
-    },
+    description: 'cubic meters per day',
     to_anchor: 5 / 432,
   },
   'm3/a': {
-    name: {
-      singular: 'Cubic meter per year',
-      plural: 'Cubic meters per year',
-    },
+    description: 'cubic meters per year',
     to_anchor: 5 / 157788,
   },
   'km3/s': {
-    name: {
-      singular: 'Cubic kilometer per second',
-      plural: 'Cubic kilometers per second',
-    },
+    description: 'cubic kilometers per second',
     to_anchor: 1e12,
   },
 };
 
 const imperial: Record<VolumeFlowRateImperialUnits, Unit> = {
   'tsp/s': {
-    name: {
-      singular: 'Teaspoon per second',
-      plural: 'Teaspoons per second',
-    },
+    description: 'teaspoons per second',
     to_anchor: {
       numerator: 1,
       denominator: 6,
     },
   },
   'Tbs/s': {
-    name: {
-      singular: 'Tablespoon per second',
-      plural: 'Tablespoons per second',
-    },
+    description: 'tablespoons per second',
     to_anchor: {
       numerator: 1,
       denominator: 2,
     },
   },
   'in3/s': {
-    name: {
-      singular: 'Cubic inch per second',
-      plural: 'Cubic inches per second',
-    },
+    description: 'cubic inches per second',
     to_anchor: 0.5541125541125541,
   },
   'in3/min': {
-    name: {
-      singular: 'Cubic inch per minute',
-      plural: 'Cubic inches per minute',
-    },
+    description: 'cubic inches per minute',
     to_anchor: {
       numerator: 0.5541125541125541,
       denominator: 60,
     },
   },
   'in3/h': {
-    name: {
-      singular: 'Cubic inch per hour',
-      plural: 'Cubic inches per hour',
-    },
+    description: 'cubic inches per hour',
     to_anchor: {
       numerator: 0.5541125541125541,
       denominator: 3.6e3,
     },
   },
   'fl-oz/s': {
-    name: {
-      singular: 'Fluid Ounce per second',
-      plural: 'Fluid Ounces per second',
-    },
+    description: 'fluid ounces per second',
     to_anchor: 1,
   },
   'fl-oz/min': {
-    name: {
-      singular: 'Fluid Ounce per minute',
-      plural: 'Fluid Ounces per minute',
-    },
+    description: 'fluid ounces per minute',
     to_anchor: {
       numerator: 1,
       denominator: 60,
     },
   },
   'fl-oz/h': {
-    name: {
-      singular: 'Fluid Ounce per hour',
-      plural: 'Fluid Ounces per hour',
-    },
+    description: 'fluid ounces per hour',
     to_anchor: {
       numerator: 1,
       denominator: 3.6e3,
     },
   },
   'cup/s': {
-    name: {
-      singular: 'Cup per second',
-      plural: 'Cups per second',
-    },
+    description: 'cups per second',
     to_anchor: 8,
   },
   'pnt/s': {
-    name: {
-      singular: 'Pint per second',
-      plural: 'Pints per second',
-    },
+    description: 'pints per second',
     to_anchor: 16,
   },
   'pnt/min': {
-    name: {
-      singular: 'Pint per minute',
-      plural: 'Pints per minute',
-    },
+    description: 'pints per minute',
     to_anchor: {
       numerator: 4,
       denominator: 15,
     },
   },
   'pnt/h': {
-    name: {
-      singular: 'Pint per hour',
-      plural: 'Pints per hour',
-    },
+    description: 'pints per hour',
     to_anchor: {
       numerator: 1,
       denominator: 225,
     },
   },
   'qt/s': {
-    name: {
-      singular: 'Quart per second',
-      plural: 'Quarts per second',
-    },
+    description: 'quarts per second',
     to_anchor: 32,
   },
   'gal/s': {
-    name: {
-      singular: 'Gallon per second',
-      plural: 'Gallons per second',
-    },
+    description: 'gallons per second',
     to_anchor: 128,
   },
   'gal/min': {
-    name: {
-      singular: 'Gallon per minute',
-      plural: 'Gallons per minute',
-    },
+    description: 'gallons per minute',
     to_anchor: {
       numerator: 32,
       denominator: 15,
     },
   },
   'gal/h': {
-    name: {
-      singular: 'Gallon per hour',
-      plural: 'Gallons per hour',
-    },
+    description: 'gallons per hour',
     to_anchor: {
       numerator: 8,
       denominator: 225,
     },
   },
   'ft3/s': {
-    name: {
-      singular: 'Cubic foot per second',
-      plural: 'Cubic feet per second',
-    },
+    description: 'cubic feet per second',
     to_anchor: 957.5064935064935,
   },
   'ft3/min': {
-    name: {
-      singular: 'Cubic foot per minute',
-      plural: 'Cubic feet per minute',
-    },
+    description: 'cubic feet per minute',
     to_anchor: {
       numerator: 957.5064935064935,
       denominator: 60,
     },
   },
   'ft3/h': {
-    name: {
-      singular: 'Cubic foot per hour',
-      plural: 'Cubic feet per hour',
-    },
+    description: 'cubic feet per hour',
     to_anchor: {
       numerator: 957.5064935064935,
       denominator: 3.6e3,
     },
   },
   'yd3/s': {
-    name: {
-      singular: 'Cubic yard per second',
-      plural: 'Cubic yards per second',
-    },
+    description: 'cubic yards per second',
     to_anchor: 25852.675324675325,
   },
   'yd3/min': {
-    name: {
-      singular: 'Cubic yard per minute',
-      plural: 'Cubic yards per minute',
-    },
+    description: 'cubic yards per minute',
     to_anchor: {
       numerator: 25852.675324675325,
       denominator: 60,
     },
   },
   'yd3/h': {
-    name: {
-      singular: 'Cubic yard per hour',
-      plural: 'Cubic yards per hour',
-    },
+    description: 'cubic yards per hour',
     to_anchor: {
       numerator: 25852.675324675325,
       denominator: 3.6e3,

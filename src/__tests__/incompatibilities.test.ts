@@ -106,20 +106,14 @@ test('Missing anchors should throw an error', () => {
 
   const A: Record<TestAUnits, Unit> = {
     a: {
-      name: {
-        singular: 'a',
-        plural: 'as',
-      },
+      description: 'test unit a',
       to_anchor: 1,
     },
   };
 
   const B: Record<TestBUnits, Unit> = {
     b: {
-      name: {
-        singular: 'b',
-        plural: 'bs',
-      },
+      description: 'test unit b',
       to_anchor: 1,
     },
   };
@@ -150,30 +144,21 @@ test('Missing system to system anchor should throw an error', () => {
 
   const A: Record<TestAUnits, Unit> = {
     a: {
-      name: {
-        singular: 'a',
-        plural: 'as',
-      },
+      description: 'test unit a',
       to_anchor: 1,
     },
   };
 
   const B: Record<TestBUnits, Unit> = {
     b: {
-      name: {
-        singular: 'b',
-        plural: 'bs',
-      },
+      description: 'test unit b',
       to_anchor: 1,
     },
   };
 
   const C: Record<TestCUnits, Unit> = {
     c: {
-      name: {
-        singular: 'a',
-        plural: 'as',
-      },
+      description: 'test unit c',
       to_anchor: 1,
     },
   };
@@ -247,30 +232,21 @@ test('Missing origin anchor should throw an error', () => {
 
   const A: Record<TestAUnits, Unit> = {
     a: {
-      name: {
-        singular: 'a',
-        plural: 'as',
-      },
+      description: 'test unit a',
       to_anchor: 1,
     },
   };
 
   const B: Record<TestBUnits, Unit> = {
     b: {
-      name: {
-        singular: 'b',
-        plural: 'bs',
-      },
+      description: 'test unit b',
       to_anchor: 1,
     },
   };
 
   const C: Record<TestCUnits, Unit> = {
     c: {
-      name: {
-        singular: 'a',
-        plural: 'as',
-      },
+      description: 'test unit c',
       to_anchor: 1,
     },
   };

@@ -119,8 +119,7 @@ test('acidity describe', () => {
     abbr: 'pH',
     measure: 'acidity',
     system: 'pH',
-    singular: 'pH',
-    plural: 'pH',
+    description: 'pH',
   });
 
   const pOHDescription = convert().describe('pOH');
@@ -128,8 +127,7 @@ test('acidity describe', () => {
     abbr: 'pOH',
     measure: 'acidity',
     system: 'pOH',
-    singular: 'pOH',
-    plural: 'pOH',
+    description: 'pOH',
   });
 });
 
@@ -148,15 +146,13 @@ test('acidity list', () => {
       abbr: 'pH',
       measure: 'acidity',
       system: 'pH',
-      singular: 'pH',
-      plural: 'pH',
+      description: 'pH',
     },
     {
       abbr: 'pOH',
       measure: 'acidity',
       system: 'pOH',
-      singular: 'pOH',
-      plural: 'pOH',
+      description: 'pOH',
     },
   ];
   expect(actual.sort((a, b) => a.abbr.localeCompare(b.abbr))).toEqual(

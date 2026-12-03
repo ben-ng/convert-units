@@ -8,117 +8,72 @@ export type LengthImperialUnits =
 
 const metric: Record<LengthMetricUnits, Unit> = {
   nm: {
-    name: {
-      singular: 'Nanometer',
-      plural: 'Nanometers',
-    },
+    description: 'nanometers',
     to_anchor: 1e-9,
   },
   μm: {
-    name: {
-      singular: 'Micrometer',
-      plural: 'Micrometers',
-    },
+    description: 'micrometers',
     to_anchor: 1e-6,
   },
   mm: {
-    name: {
-      singular: 'Millimeter',
-      plural: 'Millimeters',
-    },
+    description: 'millimeters',
     to_anchor: 1e-3,
   },
   cm: {
-    name: {
-      singular: 'Centimeter',
-      plural: 'Centimeters',
-    },
+    description: 'centimeters',
     to_anchor: 1e-2,
   },
   dm: {
-    name: {
-      singular: 'Decimeter',
-      plural: 'Decimeters',
-    },
+    description: 'decimeters',
     to_anchor: 1e-1,
   },
   m: {
-    name: {
-      singular: 'Meter',
-      plural: 'Meters',
-    },
+    description: 'meters',
     to_anchor: 1,
   },
   km: {
-    name: {
-      singular: 'Kilometer',
-      plural: 'Kilometers',
-    },
+    description: 'kilometers',
     to_anchor: 1e3,
   },
 };
 
 const imperial: Record<LengthImperialUnits, Unit> = {
   mil: {
-    name: {
-      singular: 'Mil',
-      plural: 'Mils',
-    },
+    description: 'mils',
     to_anchor: {
       numerator: 1,
       denominator: 12000,
     },
   },
   in: {
-    name: {
-      singular: 'Inch',
-      plural: 'Inches',
-    },
+    description: 'inches',
     to_anchor: {
       numerator: 1,
       denominator: 12,
     },
   },
   yd: {
-    name: {
-      singular: 'Yard',
-      plural: 'Yards',
-    },
+    description: 'yards',
     to_anchor: 3,
   },
   'ft-us': {
-    name: {
-      singular: 'US Survey Foot',
-      plural: 'US Survey Feet',
-    },
+    description: 'US survey feet',
     to_anchor: 1.000002,
   },
   ft: {
-    name: {
-      singular: 'Foot',
-      plural: 'Feet',
-    },
+    description: 'feet',
     to_anchor: 1,
   },
   fathom: {
-    name: {
-      singular: 'Fathom',
-      plural: 'Fathoms',
-    },
+    description: 'fathoms',
     to_anchor: 6,
   },
   mi: {
-    name: {
-      singular: 'Mile',
-      plural: 'Miles',
-    },
+    description: 'miles',
     to_anchor: 5280,
   },
   nMi: {
-    name: {
-      singular: 'Nautical Mile',
-      plural: 'Nautical Miles',
-    },
+    description: 'nautical miles',
     to_anchor: {
       numerator: 1852,
       denominator: 0.3048,
