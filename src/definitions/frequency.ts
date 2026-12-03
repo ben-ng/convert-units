@@ -3,15 +3,7 @@ export type FrequencyUnits = FrequencySIUnits;
 export type FrequencySystems = 'SI';
 
 export type FrequencySIUnits =
-  | 'mHz'
-  | 'Hz'
-  | 'kHz'
-  | 'MHz'
-  | 'GHz'
-  | 'THz'
-  | 'rpm'
-  | 'deg/s'
-  | 'rad/s';
+  'mHz' | 'Hz' | 'kHz' | 'MHz' | 'GHz' | 'THz' | 'rpm' | 'deg/s' | 'rad/s';
 
 const SI: Record<FrequencySIUnits, Unit> = {
   mHz: {

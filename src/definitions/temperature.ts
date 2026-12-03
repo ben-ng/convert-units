@@ -1,7 +1,6 @@
 import { Measure, Unit } from './../index.js';
 export type TemperatureUnits =
-  | TemperatureMetricUnits
-  | TemperatureImperialUnits;
+  TemperatureMetricUnits | TemperatureImperialUnits;
 export type TemperatureSystems = 'metric' | 'imperial';
 
 export type TemperatureMetricUnits = 'C' | 'K';

@@ -1,7 +1,6 @@
 import { Measure, Unit } from './../index.js';
 export type IlluminanceUnits =
-  | IlluminanceMetricUnits
-  | IlluminanceImperialUnits;
+  IlluminanceMetricUnits | IlluminanceImperialUnits;
 export type IlluminanceSystems = 'metric' | 'imperial';
 
 export type IlluminanceMetricUnits = 'lx';

@@ -3,15 +3,7 @@ export type AreaUnits = AreaMetricUnits | AreaImperialUnits;
 export type AreaSystems = 'metric' | 'imperial';
 
 export type AreaMetricUnits =
-  | 'nm2'
-  | 'μm2'
-  | 'mm2'
-  | 'cm2'
-  | 'dm2'
-  | 'm2'
-  | 'a'
-  | 'ha'
-  | 'km2';
+  'nm2' | 'μm2' | 'mm2' | 'cm2' | 'dm2' | 'm2' | 'a' | 'ha' | 'km2';
 export type AreaImperialUnits = 'in2' | 'yd2' | 'ft2' | 'ac' | 'mi2';
 
 const metric: Record<AreaMetricUnits, Unit> = {

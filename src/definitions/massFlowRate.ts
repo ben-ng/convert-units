@@ -1,8 +1,7 @@
 import { Measure, Unit } from './../index';
 
 export type MassFlowRateUnits =
-  | MassFlowRateMetricUnits
-  | MassFlowRateImperialUnits;
+  MassFlowRateMetricUnits | MassFlowRateImperialUnits;
 
 export type MassFlowRateSystems = 'metric' | 'imperial';
 
