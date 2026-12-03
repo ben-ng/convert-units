@@ -75,13 +75,13 @@ const measure: Measure<MassFlowRateSystems, MassFlowRateUnits> = {
       imperial: {
         ratio: {
           numerator: 1,
-          denominator: 0.453592,
+          denominator: 0.45359237,
         },
       },
     },
     imperial: {
       metric: {
-        ratio: 0.453592,
+        ratio: 0.45359237,
       },
     },
   },

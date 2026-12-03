@@ -152,5 +152,20 @@ test('Btu/s to ft-lb/s', () => {
   const convert = configureMeasurements<'power', PowerSystems, PowerUnits>({
     power,
   });
-  expect(convert(1).from('Btu/s').to('ft-lb/s')).toBe(778.16937);
+  expect(convert(1).from('Btu/s').to('ft-lb/s')).toBeCloseTo(
+    778.1692622659652,
+    9
+  );
+});
+
+test('metric and imperial powers use the exact foot-pound of 1.3558179483314003 J', () => {
+  const convert = configureMeasurements<'power', PowerSystems, PowerUnits>({
+    power,
+  });
+  expect(convert(1).from('ft-lb/s').to('W')).toBeCloseTo(
+    1.3558179483314003,
+    12
+  );
+  expect(convert(1).from('hp').to('W')).toBeCloseTo(745.6998715822702, 9);
+  expect(convert(1).from('Btu/s').to('W')).toBeCloseTo(1055.05585262, 9);
 });
