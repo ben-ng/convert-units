@@ -164,6 +164,21 @@ test('inHg to Pa', () => {
     pressure,
   });
   expect(convert(1).from('inHg').to('Pa')).toBeCloseTo(3386.389);
+  // 25.4 mm × 13.5951 g/cm³ × 9.80665 m/s²
+  expect(convert(1).from('inHg').to('Pa')).toBeCloseTo(3386.388640341, 6);
+});
+
+test('inHg to mmHg', () => {
+  const convert = configureMeasurements<
+    'pressure',
+    PressureSystems,
+    PressureUnits
+  >({
+    pressure,
+  });
+  // 1 in = 25.4 mm
+  expect(convert(1).from('inHg').to('mmHg')).toBeCloseTo(25.4, 12);
+  expect(convert(25.4).from('mmHg').to('inHg')).toBeCloseTo(1, 12);
 });
 
 test('Pa to inHg', () => {
@@ -208,6 +223,20 @@ test('mmHg to kPa', () => {
     pressure,
   });
   expect(convert(1).from('mmHg').to('kPa')).toBeCloseTo(0.13332, 5);
+  // 13.5951 g/cm³ × 9.80665 m/s² × 1 mm
+  expect(convert(1).from('mmHg').to('Pa')).toBeCloseTo(133.322387415, 9);
+});
+
+test('mmHg to torr', () => {
+  const convert = configureMeasurements<
+    'pressure',
+    PressureSystems,
+    PressureUnits
+  >({
+    pressure,
+  });
+  // 133.322387415 Pa / (101325 / 760) Pa
+  expect(convert(1).from('mmHg').to('torr')).toBeCloseTo(1.00000014247, 10);
 });
 
 test('kPa to mmHg', () => {
