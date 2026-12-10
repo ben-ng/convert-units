@@ -77,7 +77,7 @@ const metric: Record<PressureMetricUnits, Unit> = {
       singular: 'millimeter of mercury',
       plural: 'millimeters of mercury',
     },
-    to_anchor: 0.133322,
+    to_anchor: 0.133322387415, // 13.5951 g/cm³ × 9.80665 m/s² × 1 mm
   },
 };
 
@@ -104,7 +104,7 @@ const imperial: Record<PressureImperialUnits, Unit> = {
       singular: 'Inch of mercury',
       plural: 'Inches of mercury',
     },
-    to_anchor: 4.91154e-4,
+    to_anchor: 4.911541474703377e-4, // 25.4 mmHg = 3386.388640341 Pa, in ksi
   },
 };
 
